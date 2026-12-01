@@ -1,7 +1,7 @@
 {
- "aprovadas": 400,
- "meta": 400,
- "faltam": 0,
+ "aprovadas": 401,
+ "meta": 1300,
+ "faltam": 899,
  "porSemana": 40,
  "atualizado": "2026-12-01",
  "porCategoria": {
@@ -15,6 +15,6 @@
   "memory": 5,
   "atendimento": 2,
   "conteudo": 1,
-  "programadores": 31
+  "programadores": 32
  }
 }
