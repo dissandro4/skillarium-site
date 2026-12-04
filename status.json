@@ -1,20 +1,21 @@
 {
- "aprovadas": 433,
+ "aprovadas": 456,
  "meta": 1300,
- "faltam": 867,
+ "faltam": 844,
  "porSemana": 40,
  "atualizado": "2026-12-04",
  "porCategoria": {
-  "finance": 76,
-  "automation": 56,
-  "commerce": 151,
+  "finance": 80,
+  "automation": 57,
+  "commerce": 159,
   "design": 66,
   "audit": 1,
   "architecture": 2,
-  "curation": 27,
+  "curation": 28,
   "memory": 5,
   "atendimento": 2,
   "conteudo": 1,
-  "programadores": 46
+  "programadores": 51,
+  "marketing": 4
  }
 }
