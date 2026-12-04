@@ -14,7 +14,7 @@ form{display:grid;gap:12px;margin-top:10px;padding:20px;border:1px solid color-m
 label{font-size:14px;color:var(--fg)}input[type=email],input[type=text]{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
 input:focus{outline:2px solid var(--accent);outline-offset:1px}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}.ok input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
 button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 16px "Manrope",sans-serif;cursor:pointer}
-.msg{margin:4px 0 0;font-size:15px}.msg.erro{color:#e9a38f}.msg.feito{color:var(--fg)}
+.msg{margin:4px 0 0;font-size:15px}.alt{margin:2px 0 0;font-size:14px;text-align:center}.alt a{font-weight:600}.msg.erro{color:#e9a38f}.msg.feito{color:var(--fg)}
 @media (max-width:600px){.oferta{grid-template-columns:1fr}}</style></head>
 <body><div class="wrap"><div class="lang"><button data-v="pt" aria-pressed="true">PT</button><button data-v="en" aria-pressed="false">EN</button></div>
 <p class="eyebrow"><a href="index.html" style="text-decoration:none">Skillarium</a></p>
@@ -28,6 +28,7 @@ button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--acce
 <label for="prof-pt">Sua profissão (opcional)</label><input id="prof-pt" name="profissao" type="text" autocomplete="organization-title" placeholder="Ex.: contadora, designer, dono de loja">
 <label class="ok"><input type="checkbox" name="consentimento" required><span>Quero receber <b>um</b> e-mail quando o Skillarium abrir. Não vendemos nem passamos o seu e-mail; você sai quando quiser (<a href="privacidade.html">privacidade</a>).</span></label>
 <button class="enviar" type="submit">Quero entrar na lista</button><p class="msg" role="status" aria-live="polite"></p>
+<p class="alt">Não funcionou no seu aparelho? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform" target="_blank" rel="noopener">Entre pelo formulário do Google</a> (o mesmo cadastro, com confirmação na tela).</p>
 </form>
 <h2>Por que entrar agora?</h2>
 <ul><li>Os <b>400 primeiros</b> pagam uma vez e ficam com o Skillarium para sempre, com todas as skills novas.</li><li>Você não paga nada para entrar na lista. Só avisamos quando abrir.</li><li>Quer ajudar a testar antes? Diga a sua profissão: chamamos 13 pessoas para usar de graça por 2 semanas.</li></ul>
@@ -42,6 +43,7 @@ button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--acce
 <label for="prof-en">Your profession (optional)</label><input id="prof-en" name="profissao" type="text" autocomplete="organization-title" placeholder="E.g. accountant, designer, shop owner">
 <label class="ok"><input type="checkbox" name="consentimento" required><span>Send me <b>one</b> e-mail when Skillarium opens. We never sell or share your e-mail; leave any time (<a href="privacidade.html">privacy</a>).</span></label>
 <button class="enviar" type="submit">Join the waitlist</button><p class="msg" role="status" aria-live="polite"></p>
+<p class="alt">Didn't work on your device? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform" target="_blank" rel="noopener">Join through the Google form</a> (same list, with an on-screen confirmation).</p>
 </form>
 <h2>Why join now?</h2>
 <ul><li>The <b>first 400</b> pay once and keep Skillarium forever, with every new skill.</li><li>Joining is free. We only tell you when it opens.</li><li>Want to test it first? Tell us your profession: we invite 13 people to use it free for 2 weeks.</li></ul>
@@ -64,6 +66,6 @@ for(const f of document.querySelectorAll('form')){const pt=f.id==='f-pt',msg=f.q
     if(!DESTINO.url){msg.className='msg feito';msg.textContent=pt?'Pré-visualização: o envio ainda não está ligado.':'Preview: sending is not connected yet.';return;}
     try{const dados=new URLSearchParams();dados.append(DESTINO.campos.email,email);if(DESTINO.campos.profissao)dados.append(DESTINO.campos.profissao,f.profissao.value.trim());if(DESTINO.campos.idioma)dados.append(DESTINO.campos.idioma,pt?'pt':'en');
       await fetch(DESTINO.url,{method:'POST',mode:'no-cors',body:dados});   // o Google não devolve resposta legível a outro site: se não houve erro de rede, o envio saiu
-      f.reset();msg.className='msg feito';msg.textContent=pt?'Pronto! Você está na lista. Avisamos quando abrir.':'Done! You are on the list. We will tell you when it opens.';}
-    catch(_){msg.className='msg erro';msg.textContent=pt?'Não deu para enviar agora. Tente de novo em instantes.':'Could not send now. Please try again shortly.';}};}
+      f.reset();msg.className='msg feito';msg.textContent=pt?'Pronto! '+email+' foi enviado para a lista. Avisamos uma vez, quando abrir.':'Done! '+email+' was sent to the list. We will write once, when it opens.';}
+    catch(_){msg.className='msg erro';msg.innerHTML=pt?'Não deu para enviar daqui. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform?usp=pp_url&entry.1646325994='+encodeURIComponent(email)+'" target="_blank" rel="noopener">Abra o formulário do Google</a> com o seu e-mail já preenchido.':'Could not send from here. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform?usp=pp_url&entry.1646325994='+encodeURIComponent(email)+'" target="_blank" rel="noopener">Open the Google form</a> with your e-mail already filled in.';}};}
 </script></div></body></html>
