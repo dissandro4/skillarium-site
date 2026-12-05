@@ -14,7 +14,7 @@ form{display:grid;gap:12px;margin-top:10px;padding:20px;border:1px solid color-m
 label{font-size:14px;color:var(--fg)}input[type=email],input[type=text]{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);font:inherit}
 input:focus{outline:2px solid var(--accent);outline-offset:1px}.ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--muted)}.ok input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
 button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 16px "Manrope",sans-serif;cursor:pointer}
-.msg{margin:4px 0 0;font-size:15px}.alt{margin:2px 0 0;font-size:14px;text-align:center}.alt a{font-weight:600}.msg.erro{color:#e9a38f}.msg.feito{color:var(--fg)}
+.msg{margin:4px 0 0;font-size:15px}.alt{margin:2px 0 0;font-size:14px;text-align:center}.alt a{font-weight:600}.msg.erro{color:#e9a38f}.msg.aviso{color:var(--fg);padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.msg .ir{display:inline-block;margin-top:8px;padding:10px 16px;border-radius:999px;background:var(--accent);color:var(--on-accent);text-decoration:none;font-weight:600}.msg.feito{color:var(--fg)}
 @media (max-width:600px){.oferta{grid-template-columns:1fr}}</style></head>
 <body><div class="wrap"><div class="lang"><button data-v="pt" aria-pressed="true">PT</button><button data-v="en" aria-pressed="false">EN</button></div>
 <p class="eyebrow"><a href="index.html" style="text-decoration:none">Skillarium</a></p>
@@ -22,7 +22,7 @@ button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--acce
 <div data-l="pt">
 <h1>Entre na lista de espera</h1>
 <p>Skills de IA <b>testadas</b>, em português e inglês, prontas para copiar e colar no Claude, ChatGPT ou Gemini. Cada uma passou por licença, segurança e um teste de verdade antes de entrar.</p>
-<div class="oferta"><div><b data-total>—</b><span>skills testadas hoje (meta: <span data-meta>1.300</span>)</span></div><div><b>£4,99</b><span>compra única até a venda 4.000 · R$ 29,20 no Brasil · depois £9,49</span></div><div><b>400</b><span>primeiros são fundadores: acesso para sempre</span></div></div>
+<div class="oferta"><div><b data-total>522</b><span>skills testadas hoje (meta: <span data-meta>1.300</span>)</span></div><div><b>£4,99</b><span>compra única até a venda 4.000 · R$ 29,20 no Brasil · depois £9,49</span></div><div><b>400</b><span>primeiros são fundadores: acesso para sempre</span></div></div>
 <form id="f-pt" novalidate>
 <label for="email-pt">Seu e-mail</label><input id="email-pt" name="email" type="email" autocomplete="email" required placeholder="voce@exemplo.com">
 <label for="prof-pt">Sua profissão (opcional)</label><input id="prof-pt" name="profissao" type="text" autocomplete="organization-title" placeholder="Ex.: contadora, designer, dono de loja">
@@ -37,7 +37,7 @@ button.enviar{min-height:50px;border:0;border-radius:999px;background:var(--acce
 <div data-l="en" hidden>
 <h1>Join the waitlist</h1>
 <p><b>Tested</b> AI skills, in English and Portuguese, ready to copy and paste into Claude, ChatGPT or Gemini. Each one passed licence, safety and a real test before getting in.</p>
-<div class="oferta"><div><b data-total>—</b><span>tested skills today (goal: <span data-meta>1,300</span>)</span></div><div><b>£4.99</b><span>one-time purchase up to sale 4,000 · then £9.49</span></div><div><b>400</b><span>first buyers are founders: access forever</span></div></div>
+<div class="oferta"><div><b data-total>522</b><span>tested skills today (goal: <span data-meta>1,300</span>)</span></div><div><b>£4.99</b><span>one-time purchase up to sale 4,000 · then £9.49</span></div><div><b>400</b><span>first buyers are founders: access forever</span></div></div>
 <form id="f-en" novalidate>
 <label for="email-en">Your e-mail</label><input id="email-en" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
 <label for="prof-en">Your profession (optional)</label><input id="prof-en" name="profissao" type="text" autocomplete="organization-title" placeholder="E.g. accountant, designer, shop owner">
@@ -63,9 +63,13 @@ for(const f of document.querySelectorAll('form')){const pt=f.id==='f-pt',msg=f.q
   f.onsubmit=async(e)=>{e.preventDefault();msg.className='msg';const email=f.email.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){msg.className='msg erro';msg.textContent=pt?'Confira o seu e-mail.':'Please check your e-mail.';f.email.focus();return;}
     if(!f.consentimento.checked){msg.className='msg erro';msg.textContent=pt?'Marque a caixa para podermos avisar você.':'Tick the box so we can let you know.';return;}
+    const gf='https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform?usp=pp_url&entry.1646325994='+encodeURIComponent(email)+(f.profissao.value.trim()?'&entry.958314832='+encodeURIComponent(f.profissao.value.trim()):'')+'&entry.1890198477='+(pt?'pt':'en');
+    const caixa=()=>{msg.className='msg aviso';msg.innerHTML=(pt?'Falta um toque: confirme no formulário do Google, com o seu e-mail já preenchido.<br><a class="ir" target="_blank" rel="noopener" href="'+gf+'">Confirmar no formulário do Google</a>':'One more tap: confirm on the Google form, with your e-mail already filled in.<br><a class="ir" target="_blank" rel="noopener" href="'+gf+'">Confirm on the Google form</a>');};
+    // dentro da prévia do Claude o envio direto é bloqueado: abre o formulário do Google no próprio toque
+    if(/claudeusercontent\.com|claude\.ai$/.test(location.hostname)){let w=null;try{w=window.open(gf,'_blank','noopener');}catch(_){}caixa();return;}
     if(!DESTINO.url){msg.className='msg feito';msg.textContent=pt?'Pré-visualização: o envio ainda não está ligado.':'Preview: sending is not connected yet.';return;}
     try{const dados=new URLSearchParams();dados.append(DESTINO.campos.email,email);if(DESTINO.campos.profissao)dados.append(DESTINO.campos.profissao,f.profissao.value.trim());if(DESTINO.campos.idioma)dados.append(DESTINO.campos.idioma,pt?'pt':'en');
       await fetch(DESTINO.url,{method:'POST',mode:'no-cors',body:dados});   // o Google não devolve resposta legível a outro site: se não houve erro de rede, o envio saiu
       f.reset();msg.className='msg feito';msg.textContent=pt?'Pronto! '+email+' foi enviado para a lista. Avisamos uma vez, quando abrir.':'Done! '+email+' was sent to the list. We will write once, when it opens.';}
-    catch(_){msg.className='msg erro';msg.innerHTML=pt?'Não deu para enviar daqui. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform?usp=pp_url&entry.1646325994='+encodeURIComponent(email)+'" target="_blank" rel="noopener">Abra o formulário do Google</a> com o seu e-mail já preenchido.':'Could not send from here. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdI4b7SUOIVZWCqP6NZ_8hisbBrDJflM6EiyEASB1wzSerymA/viewform?usp=pp_url&entry.1646325994='+encodeURIComponent(email)+'" target="_blank" rel="noopener">Open the Google form</a> with your e-mail already filled in.';}};}
+    catch(_){caixa();}};}
 </script></div></body></html>
