@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261206-140147">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261206-140147">
-<link rel="manifest" href="manifest.webmanifest?v=20261206-140147">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261206-160640">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261206-160640">
+<link rel="manifest" href="manifest.webmanifest?v=20261206-160640">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ece3d3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#08131d">
@@ -202,14 +202,17 @@ section{padding-block:clamp(80px,11vw,150px)}
 .lg-d .b2{display:block;border:1px solid #cfc6b5;text-align:center;padding:11px;border-radius:999px;font:500 13px var(--body);margin:0 0 16px}
 .lg-d .lk{text-align:center;font:500 13px var(--body);color:#8a6935;text-decoration:underline}
 /* b) banner em 3 tamanhos */
-.artes{display:flex;gap:12px;align-items:flex-end;justify-content:center;flex-wrap:wrap;width:100%}
-.arte{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#f2a65a,#e2733b);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
-.arte .seg{position:absolute;inset:8%;border:1px dashed rgba(255,255,255,.7);border-radius:6px}
-.arte b{font:400 clamp(17px,2vw,22px)/1 var(--display);position:relative}
-.arte span{font:600 10.5px var(--body);position:relative;opacity:.95}
-.arte em{position:absolute;top:10px;right:10px;font:700 11px var(--body);background:#fff;color:#c75a24;border-radius:999px;padding:4px 8px;font-style:normal}
-.arte .cao{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:46%;opacity:.95}
-.arte small{position:absolute;left:8px;top:8px;font:500 9.5px var(--mono);background:rgba(0,0,0,.35);padding:2px 6px;border-radius:999px}
+.artes{display:flex;gap:14px;align-items:flex-end;justify-content:center;flex-wrap:wrap;width:100%}
+.peca{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:100%}
+.peca>small{font:500 10px var(--mono);color:var(--muted);letter-spacing:.04em}
+.arte{position:relative;border-radius:12px;overflow:hidden;background:linear-gradient(160deg,#f2a65a,#e2733b);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--zx) var(--zy);max-width:100%;box-shadow:0 14px 30px -18px rgba(0,0,0,.6)}
+.arte .seg{position:absolute;inset:var(--sy) var(--sx);border:1px dashed rgba(255,255,255,.7);border-radius:6px}
+.arte b{font:400 var(--ft,18px)/1.05 var(--display);position:relative}
+.arte span{font:600 9.5px/1.3 var(--body);position:relative;opacity:.95;margin-top:3px}
+.arte .seg{margin:0}
+.arte em{position:absolute;top:var(--zy);right:var(--zx);font:700 10.5px var(--body);background:#fff;color:#c75a24;border-radius:999px;padding:4px 8px;font-style:normal}
+.arte .cao{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:38%;opacity:.95}
+
 .dirs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .dirs span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--muted);transition:all .3s}
 .dirs span.on{border-color:var(--accent);color:var(--fg);background:var(--soft)}
@@ -842,8 +845,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261206-140147"></script>
-<script src="site2-dados.js?v=20261206-140147"></script>
+<script src="novidades-dados.js?v=20261206-160640"></script>
+<script src="site2-dados.js?v=20261206-160640"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -970,7 +973,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261206-140147"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261206-160640"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1006,15 +1009,19 @@ const CENAS={
     if(REDUZ){set(50);return;}
     set(100);await e(900);for(let v=100;v>=0&&!mexeu;v-=2){set(v);await e(16);}await e(1200);for(let v=0;v<=50&&!mexeu;v+=2){set(v);await e(16);}},
   "ds-banner-para-redes-e-site":async(p,s,e)=>{
-    const dirs=mk("div","dirs");[X("1 · foto do cão + título","1 · dog photo + title"),X("2 · só tipografia","2 · type only"),X("3 · selo 15%","3 · 15% badge")].forEach(t=>dirs.append(mk("span",null,t)));
+    const dirs=mk("div","dirs");[X("1 · ilustração + título","1 · illustration + title"),X("2 · só tipografia","2 · type only"),X("3 · selo 15%","3 · 15% badge")].forEach(t=>dirs.append(mk("span",null,t)));
     const cao='<svg class="cao" viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 26c-6-2-9-10-6-14 4 0 8 4 9 8M46 26c6-2 9-10 6-14-4 0-8 4-9 8"/><path d="M20 22c3-4 8-6 12-6s9 2 12 6c3 5 3 13 0 19-3 5-7 8-12 8s-9-3-12-8c-3-6-3-14 0-19Z"/><path d="M27 31h.1M37 31h.1M29 40c2 2 4 2 6 0M32 36v4"/></svg>';
-    const tam=[["post","1080×1350",120,150],["stories","1080×1920",96,170],["site","1920×600",230,72]];
+    const tam=[["post","1080×1350",152,190,18],["stories","1080×1920",120,213,17],["site","1920×600",304,95,20]];
     const artes=mk("div","artes");
-    tam.forEach(([n,d,w,h])=>{const a=mk("div","arte surge-i");a.style.width=w+"px";a.style.height=h+"px";a.innerHTML=`<span class="seg"></span><small>${d}</small>${n!=="site"?cao:""}<em>15% off</em><b>${X("Banho e tosa","Grooming")}</b><span>${X("até 30/11 · Agende pelo WhatsApp","until 30/11 · Book on WhatsApp")}</span>`;artes.append(a);});
+    tam.forEach(([n,d,w,h,ft])=>{const pc=mk("div","peca");const a=mk("div","arte surge-i");a.style.width=w+"px";a.style.height=h+"px";
+      // zona segura: 6% das laterais e 7% de cima/baixo (Stories: 14% em cima e embaixo, onde ficam os botões do aplicativo)
+      const sy=n==="stories"?Math.round(h*.14):Math.round(h*.07), sx=Math.round(w*.06);
+      a.style.setProperty("--sx",sx+"px");a.style.setProperty("--sy",sy+"px");a.style.setProperty("--zx",(sx+6)+"px");a.style.setProperty("--zy",(sy+5)+"px");a.style.setProperty("--ft",ft+"px");
+      a.innerHTML=`<span class="seg"></span>${n!=="site"?cao:""}<em>${X("−15%","15% off")}</em><b>${X("Banho e tosa","Grooming")}</b><span>${X("até 30/11 · Agende pelo WhatsApp","until 30/11 · Book on WhatsApp")}</span>`;pc.append(a,mk("small",null,d));artes.append(pc);});
     p.append(dirs,artes,mk("span","muted",X("Linha tracejada: zona segura de cada tamanho","Dashed line: safe zone for each size")));
     const sp=[...dirs.children];if(REDUZ){sp[0].classList.add("on");artes.querySelectorAll(".arte").forEach(a=>a.classList.add("on"));return;}
     for(const x of sp){x.classList.add("on");await e(600);x.classList.remove("on");}sp[0].classList.add("on");await e(500);
-    for(const a of artes.children){a.classList.add("on");await e(420);}},
+    for(const a of artes.querySelectorAll(".arte")){a.classList.add("on");await e(420);}},
   "ds-criacao-de-conteudo":async(p,s,e)=>{
     const f=mk("div","fones");f.innerHTML=`<div class="fone"><div class="top"><i></i>${X("oficina.do.bairro","neighbourhood.garage")}</div><div class="foto">${X("foto da equipe","team photo")}</div><div class="leg" id="ig"></div></div>
       <div class="fone zap"><div class="top"><i></i>WhatsApp</div><div class="zap-msg" id="zp"></div></div>`;
@@ -1480,7 +1487,7 @@ function montar(){
   });
   consts=consts.filter(c=>c.topo?!cel:!colocados.some(q=>hit(bb(c),q)));   // 21/nov (dono): no celular, sem as constelações do topo (pareciam bandeirinhas)
   // 03/dez (dono): na seção "O problema" o quadrado de pontos já é um céu; sem linhas de constelação ali e sem o caranguejo parando dentro.
-  for(const sel of['#problema','#camadas','.leis','#nebulosa','#profissao']){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect(),z={l:-1e4,r:1e4,t:k.top+scrollY-H*.25,b:k.bottom+scrollY+H*.1};consts=consts.filter(c=>c.topo||!hit(bb(c),z));}}
+  for(const sel of['#problema','#camadas','.leis','#nebulosa','#profissao','#palco']){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect(),z={l:-1e4,r:1e4,t:k.top+scrollY-H*.25,b:k.bottom+scrollY+H*.1};consts=consts.filter(c=>c.topo||!hit(bb(c),z));}}
   // paradas do caranguejo: uma estrela de cada constelação (de preferência fora do texto), na ordem de rolagem
   paradas=consts.filter(c=>!c.topo&&!c.fina).map(c=>{const p=c.pontos.find(q=>!sobreTexto(q.x,q.y))||c.pontos[0];return{x:p.x,y:p.y,s:Math.max(1,c.cy-H/2)};}).sort((a,b)=>a.s-b.s);
 }
@@ -1527,8 +1534,8 @@ function desenhar(t){
   crab.classList.toggle("parado",!movendo);
   const escala=alvo.emCasa&&!movendo?1:.78;
   crab.style.transform=`translate(${crabPos.x-36}px,${crabPos.y-sy-36}px) scale(${escala})`;
-  // 03/dez (dono): o caranguejo não passa por cima da busca "O que você quer fazer hoje?": some enquanto ela ocupa a tela.
-  {let esc=false;for(const sel of['#problema','#camadas','.leis','#nebulosa','#profissao']){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect();if(k.top<H*.75&&k.bottom>H*.25)esc=true;}}crab.style.opacity=esc?"0":"";}
+  // 03/dez (dono): o caranguejo não passa por cima da busca; 06/dez: nem por cima das demonstrações (#palco) "O que você quer fazer hoje?": some enquanto ela ocupa a tela.
+  {let esc=false;for(const sel of['#problema','#camadas','.leis','#nebulosa','#profissao','#palco']){const pb=document.querySelector(sel);if(pb){const k=pb.getBoundingClientRect();if(k.top<H*.75&&k.bottom>H*.25)esc=true;}}crab.style.opacity=esc?"0":"";}
   if(!REDUZ)requestAnimationFrame(desenhar);
 }
 addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;ultimoMov=performance.now();if(REDUZ)desenhar(0);},{passive:true});
@@ -1728,7 +1735,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261206-140147";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261206-160640";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
