@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261207-003933">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261207-003933">
-<link rel="manifest" href="manifest.webmanifest?v=20261207-003933">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261207-220315">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261207-220315">
+<link rel="manifest" href="manifest.webmanifest?v=20261207-220315">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -844,8 +844,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261207-003933"></script>
-<script src="site2-dados.js?v=20261207-003933"></script>
+<script src="novidades-dados.js?v=20261207-220315"></script>
+<script src="site2-dados.js?v=20261207-220315"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -972,7 +972,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261207-003933"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261207-220315"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1172,8 +1172,9 @@ aoIdioma.push(()=>{bancadaNumeros();banc.token++;rodarB();});
 
 /* ---------- 5b. Quasar: o mesmo prompt nas 3 IAs (respostas de verdade, guardadas como prova) ---------- */
 const Q=D.quasar||null;
-const RESP=()=>({   // resumo fiel das respostas guardadas: execucao-nebulosa-2026-12-02.md (Claude) e nebulosa/gemini/ponto-de-equilibrio.md (Gemini)
+const RESP=()=>({   // resumo fiel das respostas guardadas: execucao-nebulosa-2026-12-02.md (Claude), nebulosa/chatgpt/ponto-de-equilibrio.md (ChatGPT, 07/12) e nebulosa/gemini/ponto-de-equilibrio.md (Gemini)
   claude:X("Faltou o seu salário: supus <strong>R$ 3.000</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>934 vendas por mês</strong>, cerca de <strong>36 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 3,000</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>934 sales a month</strong>, about <strong>36 a day</strong>.\nBest lever: price +5%."),
+  chatgpt:X("Faltou o seu salário: supus <strong>R$ 2.000</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>839 vendas por mês</strong>, cerca de <strong>33 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 2,000</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>839 sales a month</strong>, about <strong>33 a day</strong>.\nBest lever: price +5%."),
   gemini:X("Faltou o seu salário: supus <strong>R$ 2.500</strong>.\nMargem por venda: <strong>R$ 10,44</strong>.\nEquilíbrio: <strong>886 vendas por mês</strong>, cerca de <strong>30 por dia</strong>.\nMelhor alavanca: preço +5%.","Your salary was missing: I assumed <strong>R$ 2,500</strong>.\nMargin per sale: <strong>R$ 10.44</strong>.\nBreak-even: <strong>886 sales a month</strong>, about <strong>30 a day</strong>.\nBest lever: price +5%."),
 });
 const qz={token:0,pausa:false,visivel:false,rodou:false};const espQ=relogio(qz);
@@ -1193,7 +1194,7 @@ async function rodarQ(){
       if(REDUZ)r.innerHTML=txt;else{const pl=txt.split(/(\s+)/);let acc="";for(const w of pl){acc+=w;r.innerHTML=acc;if(w.trim())await espQ(28);}}
       for(const li of k.c.querySelectorAll(".crit li")){await espQ(320);li.classList.add("ok");}
       k.c.querySelector(".data").textContent=X("Prova guardada · ","Proof kept · ")+dataBR(k.s.data);await espQ(250);k.c.classList.add("acesa");await espQ(500);}
-    $("q-conc").textContent=X("As duas acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","Both got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure.");
+    $("q-conc").textContent=(()=>{const k=cols.filter(x=>x.passou&&R[x.id]).length;return k>=3?X("As três acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","All three got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure."):X("As duas acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","Both got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure.");})();
   }catch(x){}
 }
 function suaIA(){const b=$("sua-ia");b.textContent="";if(!Q)return;
@@ -1743,7 +1744,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261207-003933";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261207-220315";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
