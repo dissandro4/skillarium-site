@@ -1,21 +1,27 @@
 {
- "aprovadas": 640,
+ "aprovadas": 667,
  "meta": 1300,
- "faltam": 660,
+ "faltam": 633,
  "porSemana": 40,
- "atualizado": "2026-12-07",
+ "atualizado": "2026-12-08",
  "porCategoria": {
-  "finance": 83,
-  "automation": 70,
-  "commerce": 228,
-  "design": 93,
+  "finance": 86,
+  "automation": 77,
+  "commerce": 231,
+  "design": 94,
   "audit": 1,
   "architecture": 2,
   "curation": 53,
   "memory": 5,
   "atendimento": 2,
   "conteudo": 1,
-  "programadores": 89,
-  "marketing": 13
+  "programadores": 92,
+  "marketing": 13,
+  "educacao": 4,
+  "construcao": 1,
+  "rh": 2,
+  "eventos": 1,
+  "content": 1,
+  "operations": 1
  }
 }
