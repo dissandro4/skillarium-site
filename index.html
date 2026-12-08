@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261207-220315">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261207-220315">
-<link rel="manifest" href="manifest.webmanifest?v=20261207-220315">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261208-004837">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261208-004837">
+<link rel="manifest" href="manifest.webmanifest?v=20261208-004837">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -303,6 +303,41 @@ section{padding-block:clamp(80px,11vw,150px)}
 .ferr{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .ferr span{font:12.5px var(--mono);border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--muted);transition:all .3s}
 .ferr span.on{color:var(--fg);border-color:var(--accent);background:var(--soft)}
+/* 08/dez/2026 (rodada 2) — Como ligar a sua IA: abas por empresa; cartões de layout fixo; detalhe dourado do Quasar */
+.conectar{margin-top:clamp(40px,6vw,72px);display:grid;gap:22px;--cx-dur:.26s}
+.cx-head{display:grid;gap:8px}.cx-titulo{font:400 clamp(30px,4vw,44px)/1.05 var(--display);margin:0}.cx-intro{margin:0;color:var(--muted);font-size:17px;max-width:62ch}
+.cx-canal{font:600 11.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.cx-canal::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cx-cor);flex:none}
+.c-clique{--cx-cor:var(--accent)}.c-endereco{--cx-cor:var(--gem)}.c-pacote{--cx-cor:var(--muted)}
+.cx-legenda{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.cx-legenda li{display:grid;gap:6px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);font-size:14px;color:var(--muted)}.cx-legenda .cx-canal{color:var(--fg)}
+.cx-abas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 -2px;scroll-snap-type:x proximity}.cx-abas::-webkit-scrollbar{display:none}
+.cx-aba{flex:1 0 auto;min-width:118px;min-height:56px;scroll-snap-align:start;display:grid;gap:3px;justify-items:start;text-align:left;padding:10px 16px;border-radius:16px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.cx-aba b{font:400 22px/1 var(--display)}.cx-aba small{font:500 11px var(--mono);letter-spacing:.06em;color:var(--muted);white-space:nowrap}
+.cx-aba:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.cx-aba[aria-selected="true"]{border-color:var(--accent);background:var(--soft)}.cx-aba[aria-selected="true"] b{color:var(--accent)}
+.cx-aba:focus-visible,.cx-copiar:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.cx-paineis{display:grid;gap:22px}
+.cx-painel{border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:26px;background:var(--panel);padding:clamp(16px,3vw,28px);display:grid;gap:16px;min-width:0}
+.cx-js .cx-painel[hidden]{display:none}
+.cx-painel-cab{display:flex;align-items:center;gap:10px}
+.cx-marca{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);display:inline-flex;gap:8px}.cx-marca i{font-style:normal;opacity:.6}
+.cx-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));grid-auto-rows:1fr;gap:14px}
+.cx-card{border:1px solid var(--line);border-top:3px solid var(--cx-cor);border-radius:18px;background:var(--bg);padding:16px 18px 18px;display:grid;grid-template-rows:auto auto auto 1fr;gap:10px;min-width:0;min-height:250px}
+.cx-card.em-teste{border-style:dashed;border-top-style:solid}
+.cx-faixa{display:grid;justify-items:start;gap:9px}.cx-faixa .cx-canal{color:var(--cx-cor)}
+.cx-estado{flex:none;font:500 11px var(--mono);letter-spacing:.04em;padding:5px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.cx-estado.ok{border-color:var(--ok);color:var(--ok)}
+.cx-nome{margin:0;font:600 17px/1.3 var(--body);color:var(--fg)}
+.cx-oque{margin:0;font:400 15px/1.5 var(--body);color:var(--muted)}
+.cx-passos{margin:0;padding:12px 0 0 1.3em;border-top:1px solid var(--line);display:grid;gap:5px;align-content:start;font:400 14.5px/1.45 var(--body);color:var(--fg)}
+.cx-rodape{display:grid;gap:10px}
+.cx-endereco{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cx-rot{font:500 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);flex-basis:100%}
+.cx-endereco code{font:13.5px var(--mono);overflow-wrap:anywhere;padding:11px 13px;border-radius:12px;border:1px solid var(--line);flex:1 1 240px}
+.cx-copiar{font:600 14px var(--body);min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+.cx-nota{margin:0;font-size:14px;color:var(--muted)}
+@keyframes cx-entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cx-painel.entra .cx-card{animation:cx-entra var(--cx-dur) var(--sai) both;animation-delay:calc(var(--i,0)*45ms)}
+@media (prefers-reduced-motion:reduce){.cx-painel.entra .cx-card{animation:none}.cx-aba{transition:none}}
 .liga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0 0;padding:0;counter-reset:p}
 @media (max-width:800px){.liga{grid-template-columns:1fr}}
 .liga li{list-style:none;display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;font-size:15.5px}
@@ -550,10 +585,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 <header class="bar"><div class="wrap">
   <a class="mark" href="#top">Skillarium</a>
   <nav class="nav" aria-label="Seções / Sections">
-    <a href="#faz" data-pt="O que faz" data-en="What it does">O que faz</a>
-    <a href="#ia" class="mcp" data-pt="Servidor MCP" data-en="MCP server">Servidor MCP</a>
-    <a href="#confiar" data-pt="Curadoria" data-en="Curation">Curadoria</a>
     <a href="#nebulosa" data-pt="Nebulosa" data-en="Nebula">Nebulosa</a>
+    <a href="#faz" data-pt="O que faz" data-en="What it does">O que faz</a>
+    <a href="#conectar" class="mcp" data-pt="Ligar a sua IA" data-en="Connect your AI">Ligar a sua IA</a>
+    <a href="#confiar" data-pt="Curadoria" data-en="Curation">Curadoria</a>
     <a href="#profissao" data-pt="Sua profissão" data-en="Your profession">Sua profissão</a>
     <a href="#preco" data-pt="Preço" data-en="Price">Preço</a>
     <a href="lista-de-espera.html" data-pt="Lista de espera" data-en="Waitlist">Lista de espera</a>
@@ -576,8 +611,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <h1 data-pt="Skills de IA testadas, que fazem o trabalho com você." data-en="Tested AI skills that do the work with you.">Skills de IA testadas, que fazem o trabalho com você.</h1>
   <p class="sub" data-pt="Uma skill ensina a sua IA a fazer um trabalho do jeito certo. Procuramos no mundo inteiro, testamos cada uma numa tarefa de verdade e entregamos só as que funcionam." data-en="A skill teaches your AI to do a job the right way. We search worldwide, test each one on a real task and deliver only the ones that work.">Uma skill ensina a sua IA a fazer um trabalho do jeito certo. Procuramos no mundo inteiro, testamos cada uma numa tarefa de verdade e entregamos só as que funcionam.</p>
   <div class="cats" id="cats"></div>
-  <a class="mcp-faixa" href="#ia"><span class="tag"><i></i>MCP</span><span data-pt="Servidor MCP (Model Context Protocol): funciona dentro do Claude, do ChatGPT pelo Codex e de outras IAs." data-en="MCP server (Model Context Protocol): works inside Claude, ChatGPT via Codex and other AIs.">Servidor MCP (Model Context Protocol): funciona dentro do Claude, do ChatGPT pelo Codex e de outras IAs.</span></a>
+  <a class="mcp-faixa" href="#conectar"><span class="tag"><i></i>MCP</span><span data-pt="Funciona dentro do Claude, do ChatGPT, do Codex, do Gemini, do Mistral e de outras IAs. Veja como ligar a sua." data-en="Works inside Claude, ChatGPT, Codex, Gemini, Mistral and other AIs. See how to connect yours.">Funciona dentro do Claude, do ChatGPT, do Codex, do Gemini, do Mistral e de outras IAs. Veja como ligar a sua.</span></a>
   <div class="cta"><a class="btn primary" href="#faz" data-pt="Ver o que ela faz" data-en="See what it does">Ver o que ela faz</a><a class="btn" href="lista-de-espera.html" data-pt="Entrar na lista de espera" data-en="Join the waitlist">Entrar na lista de espera</a></div>
+</div></section>
+
+<!-- 1b. Galáxia (Nebulosa): subiu para perto do topo em 08/12/2026, a pedido do dono -->
+<section id="nebulosa"><div class="wrap">
+  <div class="head surge">
+    <div class="eyebrow" data-pt="Nebulosa · o acervo além das skills" data-en="Nebula · the collection beyond skills">Nebulosa · o acervo além das skills</div>
+    <h2 data-pt="Prompts, comandos, conectores, repositórios, plugins e kits." data-en="Prompts, commands, connectors, repositories, plugins and kits.">Prompts, comandos, conectores, repositórios, plugins e kits.</h2>
+    <p class="lede" id="neb-lede"></p>
+  </div>
+  <div class="surge">
+    <div class="neb-tipos" id="neb-tipos" role="group" aria-label="Tipos / Types"></div>
+    <div class="neb-ctl"><span id="neb-ctl-t"></span><span class="barra"><i id="neb-b"></i></span><button type="button" id="neb-prox"></button><button type="button" id="neb-pausa"></button></div>
+    <div class="neb-corpo">
+      <div class="neb-ceu" id="neb-ceu"><canvas id="neb-cv" role="img" aria-label="Galáxia do acervo: cada ponto é um item real / Collection galaxy: each dot is a real item"></canvas><div class="neb-dica" id="neb-dica"></div><div class="neb-rot" id="neb-rot" hidden></div><div class="neb-leg" id="neb-leg"></div></div>
+      <div id="neb-dest" aria-live="polite"></div>
+    </div>
+  </div>
 </div></section>
 
 <!-- 2. Experimente: a pessoa digita a tarefa dela e vê a skill testada que resolve (busca no catálogo real) -->
@@ -622,9 +674,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 <!-- 4. Dentro da sua IA: Servidor MCP -->
 <section id="ia"><div class="wrap">
   <div class="head surge">
-    <div class="eyebrow" data-pt="Servidor MCP · dentro da sua IA" data-en="MCP server · inside your AI">Servidor MCP · dentro da sua IA</div>
+    <div class="eyebrow" data-pt="Dentro da sua IA" data-en="Inside your AI">Dentro da sua IA</div>
     <h2 data-pt="Você pede o trabalho. A sua IA escolhe a skill sozinha." data-en="You ask for the work. Your AI picks the skill on its own.">Você pede o trabalho. A sua IA escolhe a skill sozinha.</h2>
-    <p class="lede" data-pt="MCP (Model Context Protocol) é a tomada padrão das IAs. Com o Skillarium ligado, a cada etapa do seu projeto a IA procura entre as skills testadas, descarta as que não servem, aplica a certa e diz qual usou." data-en="MCP (Model Context Protocol) is the standard plug for AIs. With Skillarium connected, at each step of your project the AI searches the tested skills, drops the ones that don't fit, applies the right one and tells you which it used.">MCP (Model Context Protocol) é a tomada padrão das IAs. Com o Skillarium ligado, a cada etapa do seu projeto a IA procura entre as skills testadas, descarta as que não servem, aplica a certa e diz qual usou.</p>
+    <p class="lede" data-pt="É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou." data-en="It's like putting a recipe book next to your AI: at each step of your project it searches the tested skills, applies the right one and tells you which it used.">É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou.</p>
   </div>
   <div class="mcp surge" id="mcp">
     <div class="mcp-pedidos" id="mcp-pedidos" role="group" aria-label="Pedidos / Requests"></div>
@@ -643,11 +695,57 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
       <button type="button" class="ctl" id="m-pausa">Pausar</button>
     </div>
   </div>
-  <ol class="liga">
-    <li data-pt="No programa do Skillarium, toque em “Conectar às minhas IAs”." data-en="In the Skillarium desktop app, tap “Connect my AIs”.">No programa do Skillarium, toque em “Conectar às minhas IAs”.</li>
-    <li data-pt="Escolha a sua: Claude, Claude Code, ChatGPT (pelo Codex), Gemini CLI ou ASELLUS." data-en="Pick yours: Claude, Claude Code, ChatGPT (via Codex), Gemini CLI or ASELLUS.">Escolha a sua: Claude, Claude Code, ChatGPT (pelo Codex), Gemini CLI ou ASELLUS.</li>
-    <li data-pt="Peça o trabalho normalmente. A IA chama o Skillarium quando precisa e conta qual skill usou." data-en="Ask for your work as usual. The AI calls Skillarium when it needs to and tells you which skill it used.">Peça o trabalho normalmente. A IA chama o Skillarium quando precisa e conta qual skill usou.</li>
-  </ol>
+  <!-- conectar:inicio -->
+<div class="conectar" id="conectar">
+  <div class="cx-head"><h3 class="cx-titulo" data-pt="Como ligar a sua IA" data-en="How to connect your AI">Como ligar a sua IA</h3><p class="cx-intro" data-pt="Escolha a empresa da sua IA. Cada cartão diz o que é o produto e quanto trabalho dá para ligar." data-en="Pick your AI’s company. Each card says what the product is and how much work it takes to connect.">Escolha a empresa da sua IA. Cada cartão diz o que é o produto e quanto trabalho dá para ligar.</p></div>
+  <ul class="cx-legenda"><li class="c-clique"><b class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</b><span data-pt="O programa do Skillarium liga sozinho e só grava depois do seu “Confirmar”." data-en="The Skillarium app connects it for you and only saves after you tap “Confirm”.">O programa do Skillarium liga sozinho e só grava depois do seu “Confirmar”.</span></li><li class="c-endereco"><b class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</b><span data-pt="Sem instalar nada: cole o endereço do Skillarium uma vez." data-en="Nothing to install: paste the Skillarium address once.">Sem instalar nada: cole o endereço do Skillarium uma vez.</span></li><li class="c-pacote"><b class="cx-canal" data-pt="Só pacote" data-en="Package only">Só pacote</b><span data-pt="Não é conexão: é uma cópia das skills. Não atualiza sozinha." data-en="Not a connection: a copy of the skills. It doesn’t update itself.">Não é conexão: é uma cópia das skills. Não atualiza sozinha.</span></li></ul>
+  <div class="cx-abas" role="tablist" aria-label="Empresas / Companies"><button type="button" role="tab" class="cx-aba" id="cx-t-claude" aria-controls="cx-p-claude" aria-selected="true" tabindex="0"><b data-pt="Claude" data-en="Claude">Claude</b><small data-pt="3 provados · 1 em teste" data-en="3 proven · 1 being tested">3 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-openai" aria-controls="cx-p-openai" aria-selected="false" tabindex="-1"><b data-pt="ChatGPT" data-en="ChatGPT">ChatGPT</b><small data-pt="2 provados · 1 em teste" data-en="2 proven · 1 being tested">2 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-google" aria-controls="cx-p-google" aria-selected="false" tabindex="-1"><b data-pt="Gemini" data-en="Gemini">Gemini</b><small data-pt="2 provados · 1 em teste" data-en="2 proven · 1 being tested">2 provados · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-mistral" aria-controls="cx-p-mistral" aria-selected="false" tabindex="-1"><b data-pt="Mistral" data-en="Mistral">Mistral</b><small data-pt="1 provado · 1 em teste" data-en="1 proven · 1 being tested">1 provado · 1 em teste</small></button><button type="button" role="tab" class="cx-aba" id="cx-t-outros" aria-controls="cx-p-outros" aria-selected="false" tabindex="-1"><b data-pt="Outros" data-en="Others">Outros</b><small data-pt="0 provados · 4 em teste" data-en="0 proven · 4 being tested">0 provados · 4 em teste</small></button></div>
+  <div class="cx-paineis">
+  <section class="cx-painel" role="tabpanel" id="cx-p-claude" aria-labelledby="cx-t-claude">
+    <div class="cx-painel-cab"><span class="cx-marca">Claude<i>·</i><span data-pt="Anthropic" data-en="Anthropic">Anthropic</span></span></div>
+    <div class="cx-lista">
+      <article class="cx-card c-endereco"><div class="cx-faixa"><span class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Claude (o chat)" data-en="Claude (the chat)">Claude (o chat)</h5><p class="cx-oque" data-pt="claude.ai no navegador; depois aparece sozinho no iPhone." data-en="claude.ai in the browser; then it shows up on its own on iPhone.">claude.ai no navegador; depois aparece sozinho no iPhone.</p><ol class="cx-passos"><li data-pt="Em claude.ai: Plugins → Add → Custom connector." data-en="On claude.ai: Plugins → Add → Custom connector.">Em claude.ai: Plugins → Add → Custom connector.</li><li data-pt="Cole o endereço do Skillarium." data-en="Paste the Skillarium address.">Cole o endereço do Skillarium.</li><li data-pt="Escolha “No sign-in” e salve." data-en="Pick “No sign-in” and save.">Escolha “No sign-in” e salve.</li></ol></article>
+      <article class="cx-card c-clique"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Claude (app no computador)" data-en="Claude (desktop app)">Claude (app no computador)</h5><p class="cx-oque" data-pt="O app do Claude no Mac. No Windows, em teste." data-en="The Claude app on Mac. On Windows, being tested.">O app do Claude no Mac. No Windows, em teste.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-clique"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Claude Code" data-en="Claude Code">Claude Code</h5><p class="cx-oque" data-pt="O Claude que programa, no Terminal ou na aba Code." data-en="The Claude that writes code, in the Terminal or the Code tab.">O Claude que programa, no Terminal ou na aba Code.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-endereco em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Cowork" data-en="Cowork">Cowork</h5><p class="cx-oque" data-pt="Usa o mesmo conector do Claude no navegador (Pro e acima)." data-en="Uses the same connector as Claude in the browser (Pro and up).">Usa o mesmo conector do Claude no navegador (Pro e acima).</p><ol class="cx-passos"><li data-pt="No Claude: Plugins → Add → Custom connector." data-en="In Claude: Plugins → Add → Custom connector.">No Claude: Plugins → Add → Custom connector.</li><li data-pt="Cole o endereço do Skillarium." data-en="Paste the Skillarium address.">Cole o endereço do Skillarium.</li><li data-pt="Escolha “No sign-in” e salve." data-en="Pick “No sign-in” and save.">Escolha “No sign-in” e salve.</li></ol></article>
+    </div>
+  </section>
+  <section class="cx-painel" role="tabpanel" id="cx-p-openai" aria-labelledby="cx-t-openai">
+    <div class="cx-painel-cab"><span class="cx-marca">ChatGPT<i>·</i><span data-pt="OpenAI" data-en="OpenAI">OpenAI</span></span></div>
+    <div class="cx-lista">
+      <article class="cx-card c-endereco"><div class="cx-faixa"><span class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</span><span class="cx-estado ok" data-pt="Provado em 08/12" data-en="Proven 8 Dec">Provado em 08/12</span></div><h5 class="cx-nome" data-pt="ChatGPT (o chat) · Plus" data-en="ChatGPT (the chat) · Plus">ChatGPT (o chat) · Plus</h5><p class="cx-oque" data-pt="chatgpt.com no navegador. Pelo celular não dá para adicionar." data-en="chatgpt.com in the browser. It can’t be added from the phone.">chatgpt.com no navegador. Pelo celular não dá para adicionar.</p><ol class="cx-passos"><li data-pt="No ChatGPT: Plugins → + → Add custom MCP server." data-en="In ChatGPT: Plugins → + → Add custom MCP server.">No ChatGPT: Plugins → + → Add custom MCP server.</li><li data-pt="Cole o endereço em “Server URL”." data-en="Paste the address into “Server URL”.">Cole o endereço em “Server URL”.</li><li data-pt="Escolha “No authentication” e crie." data-en="Pick “No authentication” and create.">Escolha “No authentication” e crie.</li></ol></article>
+      <article class="cx-card c-pacote em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Só pacote" data-en="Package only">Só pacote</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="ChatGPT (o chat) · Free e Go" data-en="ChatGPT (the chat) · Free and Go">ChatGPT (o chat) · Free e Go</h5><p class="cx-oque" data-pt="Pelos Projetos do ChatGPT, no navegador ou no celular." data-en="Through ChatGPT Projects, in the browser or on the phone.">Pelos Projetos do ChatGPT, no navegador ou no celular.</p><ol class="cx-passos"><li data-pt="Baixe o pacote no programa do Skillarium." data-en="Download the package in the Skillarium app.">Baixe o pacote no programa do Skillarium.</li><li data-pt="Projetos → Novo projeto → envie os arquivos." data-en="Projects → New project → upload the files.">Projetos → Novo projeto → envie os arquivos.</li><li data-pt="Cole as instruções (“Copiar instruções”)." data-en="Paste the instructions (“Copy instructions”).">Cole as instruções (“Copiar instruções”).</li></ol></article>
+      <article class="cx-card c-clique"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Codex (o programador)" data-en="Codex (the coder)">Codex (o programador)</h5><p class="cx-oque" data-pt="Não é o chat: é o Codex, no Terminal, no editor ou no app do ChatGPT no Mac." data-en="Not the chat: it’s Codex, in the Terminal, your editor or the ChatGPT Mac app.">Não é o chat: é o Codex, no Terminal, no editor ou no app do ChatGPT no Mac.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+    </div>
+  </section>
+  <section class="cx-painel" role="tabpanel" id="cx-p-google" aria-labelledby="cx-t-google">
+    <div class="cx-painel-cab"><span class="cx-marca">Gemini<i>·</i><span data-pt="Google" data-en="Google">Google</span></span></div>
+    <div class="cx-lista">
+      <article class="cx-card c-pacote"><div class="cx-faixa"><span class="cx-canal" data-pt="Só pacote" data-en="Package only">Só pacote</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Gemini (o chat) · fora dos EUA" data-en="Gemini (the chat) · outside the US">Gemini (o chat) · fora dos EUA</h5><p class="cx-oque" data-pt="gemini.google.com no Brasil, em Portugal, no Reino Unido…" data-en="gemini.google.com in the UK, Brazil, Portugal…">gemini.google.com no Brasil, em Portugal, no Reino Unido…</p><ol class="cx-passos"><li data-pt="Baixe o pacote no programa do Skillarium." data-en="Download the package in the Skillarium app.">Baixe o pacote no programa do Skillarium.</li><li data-pt="No Gemini: Competências → Criar → Carregar." data-en="In Gemini: Skills → Create → Upload.">No Gemini: Competências → Criar → Carregar.</li><li data-pt="Escolha o .zip e toque em Criar." data-en="Pick the .zip and tap Create.">Escolha o .zip e toque em Criar.</li></ol></article>
+      <article class="cx-card c-clique"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Gemini CLI" data-en="Gemini CLI">Gemini CLI</h5><p class="cx-oque" data-pt="No Terminal. Desde 18/06/2026, só com chave de API ou Enterprise; para conta pessoal, use o Antigravity." data-en="In the Terminal. Since 18 Jun 2026, only with an API key or Enterprise; for a personal account, use Antigravity.">No Terminal. Desde 18/06/2026, só com chave de API ou Enterprise; para conta pessoal, use o Antigravity.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-clique em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Antigravity (agy)" data-en="Antigravity (agy)">Antigravity (agy)</h5><p class="cx-oque" data-pt="O programa novo do Google que substitui o Gemini CLI." data-en="Google’s new app that replaces Gemini CLI.">O programa novo do Google que substitui o Gemini CLI.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+    </div>
+  </section>
+  <section class="cx-painel" role="tabpanel" id="cx-p-mistral" aria-labelledby="cx-t-mistral">
+    <div class="cx-painel-cab"><span class="cx-marca">Mistral<i>·</i><span data-pt="Mistral AI" data-en="Mistral AI">Mistral AI</span></span></div>
+    <div class="cx-lista">
+      <article class="cx-card c-endereco"><div class="cx-faixa"><span class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</span><span class="cx-estado ok" data-pt="Provado em 07/12" data-en="Proven 7 Dec">Provado em 07/12</span></div><h5 class="cx-nome" data-pt="Vibe Work (o chat)" data-en="Vibe Work (the chat)">Vibe Work (o chat)</h5><p class="cx-oque" data-pt="O antigo Le Chat, no navegador. Vale no plano Free." data-en="Formerly Le Chat, in the browser. Works on the Free plan.">O antigo Le Chat, no navegador. Vale no plano Free.</p><ol class="cx-passos"><li data-pt="Context → Connectors → New connector → Custom." data-en="Context → Connectors → New connector → Custom.">Context → Connectors → New connector → Custom.</li><li data-pt="Cole o endereço; nome “skillarium”." data-en="Paste the address; name it “skillarium”.">Cole o endereço; nome “skillarium”.</li><li data-pt="Escolha “No Authentication”." data-en="Pick “No Authentication”.">Escolha “No Authentication”.</li></ol></article>
+      <article class="cx-card c-pacote em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Só pacote" data-en="Package only">Só pacote</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Vibe CLI" data-en="Vibe CLI">Vibe CLI</h5><p class="cx-oque" data-pt="O Mistral que roda no Terminal." data-en="The Mistral that runs in the Terminal.">O Mistral que roda no Terminal.</p><ol class="cx-passos"><li data-pt="Baixe o pacote no programa do Skillarium." data-en="Download the package in the Skillarium app.">Baixe o pacote no programa do Skillarium.</li><li data-pt="Copie a pasta “skillarium” para ~/.vibe/skills/." data-en="Copy the “skillarium” folder into ~/.vibe/skills/.">Copie a pasta “skillarium” para ~/.vibe/skills/.</li><li data-pt="Peça a tarefa normalmente." data-en="Ask for the task as usual.">Peça a tarefa normalmente.</li></ol></article>
+    </div>
+  </section>
+  <section class="cx-painel" role="tabpanel" id="cx-p-outros" aria-labelledby="cx-t-outros">
+    <div class="cx-painel-cab"><span class="cx-marca">Outros<i>·</i><span data-pt="Editores e buscadores" data-en="Editors and search">Editores e buscadores</span></span></div>
+    <div class="cx-lista">
+      <article class="cx-card c-clique em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Grok Build" data-en="Grok Build">Grok Build</h5><p class="cx-oque" data-pt="Editor de código, o antigo Cursor." data-en="Code editor, formerly Cursor.">Editor de código, o antigo Cursor.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-clique em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Devin Desktop" data-en="Devin Desktop">Devin Desktop</h5><p class="cx-oque" data-pt="Editor de código, o antigo Windsurf." data-en="Code editor, formerly Windsurf.">Editor de código, o antigo Windsurf.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-clique em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Um clique" data-en="One click">Um clique</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="VS Code + Copilot" data-en="VS Code + Copilot">VS Code + Copilot</h5><p class="cx-oque" data-pt="Editor de código da Microsoft com o Copilot." data-en="Microsoft’s code editor with Copilot.">Editor de código da Microsoft com o Copilot.</p><ol class="cx-passos"><li data-pt="Abra o programa do Skillarium no computador." data-en="Open the Skillarium app on your computer.">Abra o programa do Skillarium no computador.</li><li data-pt="Toque em “Ligar com um clique” e em “Confirmar”." data-en="Tap “Connect in one click”, then “Confirm”.">Toque em “Ligar com um clique” e em “Confirmar”.</li><li data-pt="Feche a IA e abra de novo. Pronto." data-en="Close the AI and open it again. Done.">Feche a IA e abra de novo. Pronto.</li></ol></article>
+      <article class="cx-card c-endereco em-teste"><div class="cx-faixa"><span class="cx-canal" data-pt="Cola o endereço uma vez" data-en="Paste the address once">Cola o endereço uma vez</span><span class="cx-estado" data-pt="Em teste" data-en="Being tested">Em teste</span></div><h5 class="cx-nome" data-pt="Perplexity" data-en="Perplexity">Perplexity</h5><p class="cx-oque" data-pt="Buscador com IA, nos planos Pro, Max e Enterprise." data-en="AI search engine, on Pro, Max and Enterprise plans.">Buscador com IA, nos planos Pro, Max e Enterprise.</p><ol class="cx-passos"><li data-pt="Plugins → Add custom → Remote." data-en="Plugins → Add custom → Remote.">Plugins → Add custom → Remote.</li><li data-pt="Cole o endereço do Skillarium." data-en="Paste the Skillarium address.">Cole o endereço do Skillarium.</li><li data-pt="Salve e peça a tarefa." data-en="Save and ask for the task.">Salve e peça a tarefa.</li></ol></article>
+    </div>
+  </section>
+  </div>
+  <div class="cx-rodape"><div class="cx-endereco"><span class="cx-rot" data-pt="Endereço do Skillarium" data-en="Skillarium address">Endereço do Skillarium</span><code>https://skillarium-online.skillarium.workers.dev/mcp/&lt;licença&gt;</code><button type="button" class="cx-copiar" data-copiar="https://skillarium-online.skillarium.workers.dev/mcp/" data-pt="Copiar o endereço" data-en="Copy the address">Copiar o endereço</button></div><p class="cx-nota" data-pt="Para os cartões “Cola o endereço uma vez”: no fim, no lugar de &lt;licença&gt;, ponha a sua chave do Skillarium Online. Os pacotes se baixam no programa do Skillarium." data-en="For “Paste the address once” cards: at the end, put your Skillarium Online key in place of &lt;licença&gt;. Packages are downloaded in the Skillarium app.">Para os cartões “Cola o endereço uma vez”: no fim, no lugar de &lt;licença&gt;, ponha a sua chave do Skillarium Online. Os pacotes se baixam no programa do Skillarium.</p><p class="cx-nota" data-pt="Para curiosos: o nome técnico disso é MCP. Ligado, o Skillarium dá à sua IA 5 ferramentas só de leitura, e só passam skills testadas." data-en="For the curious: the technical name is MCP. Once connected, Skillarium gives your AI 5 read-only tools, and only tested skills get through.">Para curiosos: o nome técnico disso é MCP. Ligado, o Skillarium dá à sua IA 5 ferramentas só de leitura, e só passam skills testadas.</p></div>
+</div>
+<!-- conectar:fim -->
 </div></section>
 
 <!-- 5. Por que confiar: o teste, as reprovadas e o Quasar -->
@@ -720,21 +818,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 </div></section>
 
 <!-- 6. Sua profissão -->
-<section id="nebulosa"><div class="wrap">
-  <div class="head surge">
-    <div class="eyebrow" data-pt="Nebulosa · o acervo além das skills" data-en="Nebula · the collection beyond skills">Nebulosa · o acervo além das skills</div>
-    <h2 data-pt="Prompts, comandos, conectores, repositórios, plugins e kits." data-en="Prompts, commands, connectors, repositories, plugins and kits.">Prompts, comandos, conectores, repositórios, plugins e kits.</h2>
-    <p class="lede" id="neb-lede"></p>
-  </div>
-  <div class="surge">
-    <div class="neb-tipos" id="neb-tipos" role="group" aria-label="Tipos / Types"></div>
-    <div class="neb-ctl"><span id="neb-ctl-t"></span><span class="barra"><i id="neb-b"></i></span><button type="button" id="neb-prox"></button><button type="button" id="neb-pausa"></button></div>
-    <div class="neb-corpo">
-      <div class="neb-ceu" id="neb-ceu"><canvas id="neb-cv" role="img" aria-label="Galáxia do acervo: cada ponto é um item real / Collection galaxy: each dot is a real item"></canvas><div class="neb-dica" id="neb-dica"></div><div class="neb-rot" id="neb-rot" hidden></div><div class="neb-leg" id="neb-leg"></div></div>
-      <div id="neb-dest" aria-live="polite"></div>
-    </div>
-  </div>
-</div></section>
+
 
 <section id="profissao"><div class="wrap">
   <div class="prof surge">
@@ -844,8 +928,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261207-220315"></script>
-<script src="site2-dados.js?v=20261207-220315"></script>
+<script src="novidades-dados.js?v=20261208-004837"></script>
+<script src="site2-dados.js?v=20261208-004837"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -972,7 +1056,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261207-220315"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261208-004837"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1505,7 +1589,7 @@ function alvoCaranguejo(sy){
 // 06/dez (dono): o caranguejo nunca fica por cima de algo para ler: confere na tela o que está embaixo (ele próprio não recebe toque)
 let _ctT=0,_ctV=false;
 function crabEmTexto(x,y){const ag=performance.now();if(ag-_ctT<120)return _ctV;_ctT=ag;
-  const TXT=/^(P|H1|H2|H3|H4|LI|B|STRONG|SPAN|A|BUTTON|SUMMARY|SMALL|EM|LABEL|INPUT|TEXTAREA|IMG|SVG|CODE|PRE|FIGCAPTION|TD|TH|DT|DD)$/;
+  const TXT=/^(P|H1|H2|H3|H4|H5|OL|ARTICLE|LI|B|STRONG|SPAN|A|BUTTON|SUMMARY|SMALL|EM|LABEL|INPUT|TEXTAREA|IMG|SVG|CODE|PRE|FIGCAPTION|TD|TH|DT|DD)$/;
   _ctV=[[0,0],[-28,-22],[28,-22],[-28,22],[28,22],[0,-30],[0,30]].some(([dx,dy])=>{const el=document.elementFromPoint(x+dx,y+dy);if(!el||el.id==="ceu")return false;
     if(TXT.test(el.tagName.toUpperCase()))return true;for(const n of el.childNodes)if(n.nodeType===3&&n.textContent.trim())return true;
     const c=getComputedStyle(el);return c.backgroundColor!=="rgba(0, 0, 0, 0)"&&!/^(BODY|HTML|MAIN|SECTION)$/.test(el.tagName);});
@@ -1744,7 +1828,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261207-220315";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261208-004837";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
@@ -1956,3 +2040,13 @@ const FAQ_PUBLICO=[{"cat": ["Começando", "Getting started"], "publicar": true, 
 
 </script>
 <!--/FAQ-DADOS-->
+<script>/* 08/dez/2026: Como ligar a sua IA — abas por empresa (setas do teclado) e copiar o endereço (sem licença) */
+(function(){const box=document.getElementById('conectar');if(!box)return;box.classList.add('cx-js');
+const abas=[...box.querySelectorAll('.cx-aba')],pans=[...box.querySelectorAll('.cx-painel')];
+pans.forEach(p=>p.querySelectorAll('.cx-card').forEach((c,i)=>c.style.setProperty('--i',i)));
+function abrir(i,foco){abas.forEach((a,k)=>{const s=k===i;a.setAttribute('aria-selected',s);a.tabIndex=s?0:-1;pans[k].hidden=!s;});
+  const p=pans[i];p.classList.remove('entra');void p.offsetWidth;p.classList.add('entra');if(foco)abas[i].focus();abas[i].scrollIntoView({block:'nearest',inline:'nearest'});}
+abas.forEach((a,i)=>{a.addEventListener('click',()=>abrir(i));a.addEventListener('keydown',e=>{const n=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(n){e.preventDefault();abrir((i+n+abas.length)%abas.length,true);}});});
+pans.forEach((p,k)=>p.hidden=k!==0);
+box.addEventListener('click',async e=>{const b=e.target.closest('.cx-copiar');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copiar);const t=b.textContent;b.textContent=document.documentElement.lang==='en'?'Copied!':'Copiado!';setTimeout(()=>b.textContent=t,1600);}catch(_){}});})();
+</script>
