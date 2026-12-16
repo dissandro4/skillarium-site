@@ -1,9 +1,9 @@
 {
- "aprovadas": 971,
+ "aprovadas": 974,
  "meta": 1300,
- "faltam": 329,
+ "faltam": 326,
  "porSemana": 40,
- "atualizado": "2026-12-15",
+ "atualizado": "2026-12-16",
  "porCategoria": {
   "finance": 115,
   "automation": 103,
@@ -24,6 +24,9 @@
   "content": 20,
   "operations": 23,
   "real-estate": 4,
-  "ong": 8
+  "ong": 8,
+  "research": 1,
+  "programming": 1,
+  "business": 1
  }
 }
