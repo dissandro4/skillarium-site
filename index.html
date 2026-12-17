@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-214839">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-214839">
-<link rel="manifest" href="manifest.webmanifest?v=20261217-214839">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-231218">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-231218">
+<link rel="manifest" href="manifest.webmanifest?v=20261217-231218">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -611,6 +611,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   #caranguejo svg,.mcp-faixa .tag i,.cursor::after,.exp-card,.exp-mini{animation:none}
   .barra-l i::after,.carimbo,.lampada{transition:none}
 }
+
+/* 17/dez/2026 (dono: "pode usar esse túnel, chamar de viagem interestelar de skills"): a rolagem leva a câmera por um túnel de skills reais.
+   O céu do túnel é sempre noite (é espaço), nos dois temas. Desenho em Canvas 2D, sem biblioteca. */
+#viagem{padding:0;position:relative}
+.vg-trilho{height:560vh}
+.vg-palco{position:sticky;top:0;height:100svh;overflow:hidden;background:radial-gradient(90% 70% at 50% 55%,#10283a 0%,#08131d 70%);color:#eef3f4}
+.vg-palco canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:pointer;touch-action:pan-y}
+.vg-topo{position:absolute;left:0;right:0;top:0;z-index:1;padding-top:calc(var(--vg-topo,0px) + 18px);padding-bottom:40px;pointer-events:none;
+  background:linear-gradient(#08131d 0%,rgba(8,19,29,.88) 62%,rgba(8,19,29,0) 100%)}
+.vg-topo .eyebrow{color:#dbc293}
+.vg-topo h2{color:#eef3f4;margin:0 0 6px}
+.vg-topo p{color:#a8c0ca;margin:0 0 12px;max-width:56ch}
+.vg-dest{display:flex;flex-wrap:wrap;gap:8px;pointer-events:auto}
+.vg-dest .pilula{background:rgba(16,40,58,.75);color:#eef3f4;border-color:#26404c}
+.vg-dest .pilula[aria-pressed="true"]{border-color:#dbc293;color:#dbc293;background:rgba(219,194,147,.12)}
+.vg-dest{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}.vg-dest::-webkit-scrollbar{display:none}.vg-dest .pilula{flex:none}
+@media (max-width:700px){.vg-topo p{display:none}}
+.vg-base{position:absolute;left:0;right:0;bottom:0;z-index:1;padding-bottom:max(80px,calc(env(safe-area-inset-bottom,0px) + 72px));padding-top:36px;
+  background:linear-gradient(rgba(8,19,29,0),rgba(8,19,29,.9) 45%,#08131d)}
+.vg-base .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.vg-est{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#dbc293;flex-basis:100%}
+.vg-agora{flex:1 1 220px;min-width:0;font-size:15px;color:#eef3f4}
+.vg-agora small{display:block;color:#a8c0ca;font-size:12.5px}
+.vg-base button{min-height:44px;border-radius:999px;padding:0 18px;font:500 14px var(--body);cursor:pointer}
+#vg-abrir{background:#dbc293;color:#08131d;border:0}
+#vg-pausa{background:rgba(8,19,29,.6);color:#eef3f4;border:1px solid rgba(219,194,147,.45)}
+.vg-base button:focus-visible,.vg-dest .pilula:focus-visible{outline:2px solid #dbc293;outline-offset:2px}
+.vg-lista{position:absolute;inset:200px 18px 140px;overflow:auto;columns:2;font-size:13px;color:#a8c0ca}
+.vg-dlg{width:min(640px,calc(100vw - 24px));max-height:calc(100svh - 32px);border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--fg);padding:0}
+.vg-dlg::backdrop{background:rgba(4,10,16,.7);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.vg-dlg .vg-dlg-c{padding:18px;overflow:auto;max-height:calc(100svh - 34px)}
+.vg-fechar{display:flex;justify-content:flex-end;margin-bottom:6px}
+.vg-fechar button{min-height:44px;min-width:44px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--fg);font:500 14px var(--body);padding:0 16px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){#vg-pausa{display:none}}
 </style>
 
 <canvas id="ceu" aria-hidden="true"></canvas>
@@ -666,6 +700,27 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
     </div>
   </div>
 </div></section>
+
+<!-- 17/dez/2026: Viagem interestelar de skills (o túnel que o dono aprovou). Cada cartão é uma skill testada; o portal dourado marca a estação de cada divisão. -->
+<section id="viagem" aria-labelledby="vg-h"><div class="vg-trilho">
+  <div class="vg-palco" id="vg-palco">
+    <canvas id="vg-cv" aria-hidden="true"></canvas>
+    <ul class="vg-lista" id="vg-lista" hidden></ul>
+    <div class="vg-topo"><div class="wrap">
+      <div class="eyebrow" data-pt="Viagem interestelar de skills" data-en="Interstellar skill voyage">Viagem interestelar de skills</div>
+      <h2 id="vg-h" data-pt="Role e atravesse o acervo." data-en="Scroll and fly through the collection.">Role e atravesse o acervo.</h2>
+      <p data-pt="Cada cartão é uma skill testada. Cada portal dourado é uma divisão. Toque num cartão para abrir a skill." data-en="Each card is a tested skill. Each golden gate is a division. Tap a card to open the skill.">Cada cartão é uma skill testada. Cada portal dourado é uma divisão. Toque num cartão para abrir a skill.</p>
+      <div class="vg-dest" id="vg-dest" role="group" aria-label="Destino / Destination"></div>
+    </div></div>
+    <div class="vg-base"><div class="wrap">
+      <span class="vg-est" id="vg-est" aria-live="polite"></span>
+      <span class="vg-agora" id="vg-agora"></span>
+      <button type="button" id="vg-abrir"></button>
+      <button type="button" id="vg-pausa"></button>
+    </div></div>
+  </div>
+</div></section>
+<dialog class="vg-dlg" id="vg-dlg" aria-labelledby="vg-h"><div class="vg-dlg-c"><div class="vg-fechar"><button type="button" id="vg-fechar"></button></div><div id="vg-cartao"></div></div></dialog>
 
 <!-- 2. Experimente: a pessoa digita a tarefa dela e vê a skill testada que resolve (busca no catálogo real) -->
 <section id="problema"><div class="wrap">
@@ -967,8 +1022,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261217-214839"></script>
-<script src="site2-dados.js?v=20261217-214839"></script>
+<script src="novidades-dados.js?v=20261217-231218"></script>
+<script src="site2-dados.js?v=20261217-231218"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1102,7 +1157,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-214839"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-231218"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1741,6 +1796,100 @@ let salvo=null;try{salvo=localStorage.getItem("lang")}catch(e){}
 setLang(salvo||((navigator.language||"pt").startsWith("pt")?"pt":"en"));
 (function(){var f=function(){document.documentElement.classList.toggle("na-abertura",scrollY<innerHeight*0.6)};addEventListener("scroll",f,{passive:true});f();})();
 </script>
+<script>
+(function(){
+/* ---------- Viagem interestelar de skills (17/dez/2026) ----------
+   A rolagem da página leva a câmera pelo túnel (cartões = skills reais de site2-catalogo.js, agrupadas por divisão).
+   As estrelas correm sempre que a cena está na tela; param fora da tela, com a aba escondida, no botão e com "reduzir movimento". */
+const VG={lista:[],dest:"todas",w:0,h:0,pausa:false,vis:false,raf:0,t:0,ult:0,velo:0,yAnt:0,rects:[],agora:null,quadros:0,fim:1};
+const cv=$("vg-cv"),g=cv.getContext("2d"),trilho=document.querySelector("#viagem .vg-trilho"),palco=$("vg-palco");
+const POR_DIV=5,ESP=1.15,GAP=1.6;
+const ESTR=Array.from({length:matchMedia("(max-width:700px)").matches?160:260},(_,i)=>{const a=Math.sin(i*91.7)*4375.85,b=Math.sin(i*17.3)*9123.1,c=Math.sin(i*5.1)*733.7;return{a:(a-Math.floor(a))*Math.PI*2,r:.25+(b-Math.floor(b))*1.6,z:(c-Math.floor(c))*14};});
+function divs(){return (EXP.cat&&EXP.cat.divisoes)||[];}
+function nomeDiv(id){const d=divs().find(x=>x.id===id);return d?X(d.pt,d.en):"";}
+function montarLista(){
+  const sk=(EXP.cat&&EXP.cat.skills)||[];VG.lista=[];let z=1.4;
+  const ordem=VG.dest==="todas"?divs().map(d=>d.id):[VG.dest];
+  for(const id of ordem){const L=sk.filter(s=>s.dv===id);if(!L.length)continue;
+    const passo=Math.max(1,Math.floor(L.length/(VG.dest==="todas"?POR_DIV:40)));
+    VG.lista.push({portal:true,dv:id,z});z+=GAP*.7;
+    L.filter((_,k)=>k%passo===0).slice(0,VG.dest==="todas"?POR_DIV:40).forEach((s,k)=>{VG.lista.push({s,dv:id,z,a:k*2.399963+id.length});z+=ESP;});
+    z+=GAP*.5;}
+  VG.fim=z;trilho.style.height=Math.max(380,Math.min(900,VG.lista.length*14))+"vh";
+  const ul=$("vg-lista");ul.textContent="";VG.lista.filter(o=>o.s).forEach(o=>{const li=mk("li");const b=mk("button","pilula",nomeDe(o.s));b.type="button";b.onclick=()=>abrir(o.s);li.append(b);ul.append(li);});
+}
+function chips(){const b=$("vg-dest");b.textContent="";[["todas",X("Todas as divisões","All divisions")],...divs().filter(d=>((EXP.cat&&EXP.cat.skills)||[]).some(s=>s.dv===d.id)).map(d=>[d.id,X(d.pt,d.en)])].forEach(([id,nome])=>{
+  const x=mk("button","pilula",nome);x.type="button";x.setAttribute("aria-pressed",String(VG.dest===id));
+  x.onclick=()=>{VG.dest=id;montarLista();chips();const top=trilho.getBoundingClientRect().top+scrollY;if(scrollY>top+10)scrollTo({top,behavior:REDUZ?"auto":"smooth"});desenhar();};b.append(x);});}
+function progresso(){const r=trilho.getBoundingClientRect(),tot=r.height-innerHeight;return Math.max(0,Math.min(1,-r.top/Math.max(1,tot)));}
+function quebra(texto,max){const out=[];let l="";for(const p of texto.split(" ")){const t=l?l+" "+p:p;if(g.measureText(t).width>max&&l){out.push(l);l=p;}else l=t;}if(l)out.push(l);return out;}
+function medir(){const bar=document.querySelector(".bar");palco.style.setProperty("--vg-topo",(bar&&getComputedStyle(bar).position!=="static"?Math.round(bar.offsetHeight):0)+"px");   // a barra fixa do site não cobre o título
+  const d=Math.min(1.5,devicePixelRatio||1);VG.w=palco.clientWidth;VG.h=palco.clientHeight;cv.width=Math.round(VG.w*d);cv.height=Math.round(VG.h*d);g.setTransform(d,0,0,d,0,0);desenhar();}
+function desenhar(){
+  const {w,h}=VG;if(!w||!g)return;g.clearRect(0,0,w,h);
+  const cam=progresso()*(VG.fim-1),foco=Math.min(w,h)*.9,cx=w/2,cy=h*.56,raio=1.25,peq=w<700;
+  // estrelas que correm (mais rápido quando a pessoa rola)
+  g.globalCompositeOperation="lighter";
+  for(const e of ESTR){const z=.3+((e.z-VG.t*(.9+VG.velo*.02)-cam*1.6)%14+14)%14,k=foco/z,x=cx+Math.cos(e.a)*e.r*k*.9,y=cy+Math.sin(e.a)*e.r*k*.75;
+    if(x<-10||x>w+10||y<-10||y>h+10)continue;const rasto=Math.min(26,(1.2+VG.velo*.05)*k*.02),al=Math.min(.9,.9/z+.05),dx=Math.cos(e.a)*rasto,dy=Math.sin(e.a)*rasto*.8;
+    g.strokeStyle=`rgba(238,243,244,${al.toFixed(3)})`;g.lineWidth=Math.min(2,.4+k*.004);g.beginPath();g.moveTo(x,y);g.lineTo(x+dx,y+dy);g.stroke();}
+  g.globalCompositeOperation="source-over";
+  // anéis do túnel
+  for(let k=0;k<16;k++){const z=.6+((k*.9-cam)%14.4+14.4)%14.4,e=foco/z;g.strokeStyle=`rgba(96,196,204,${Math.min(.2,.45/z).toFixed(3)})`;g.lineWidth=1;g.beginPath();g.ellipse(cx,cy,raio*e,raio*e*.82,0,0,Math.PI*2);g.stroke();}
+  // portais e cartões, do mais longe para o mais perto
+  VG.rects=[];let agora=null,est=null;
+  const vis=VG.lista.map(o=>({o,dz:o.z-cam})).filter(v=>v.dz>.6&&v.dz<10).sort((a,b)=>b.dz-a.dz);
+  for(const o of VG.lista){if(o.z-cam<=.9)est=o.dv;}
+  for(const {o,dz} of vis){const e=foco/dz,al=Math.min(1,(10-dz)/3)*Math.max(0,Math.min(1,(dz-.6)*1.4));g.globalAlpha=al;
+    if(o.portal){g.strokeStyle="rgba(244,205,128,.85)";g.lineWidth=Math.max(1,3/dz);g.beginPath();g.ellipse(cx,cy,raio*e*1.05,raio*e*.86,0,0,Math.PI*2);g.stroke();
+      const f=Math.max(10,Math.min(48,e*.16));g.font=`400 ${f}px "Instrument Serif",Georgia,serif`;g.textAlign="center";g.textBaseline="middle";g.fillStyle="rgba(244,205,128,.95)";g.fillText(nomeDiv(o.dv),cx,cy-raio*e*.86-f*.2);
+      g.globalAlpha=1;continue;}
+    const x=cx+Math.cos(o.a)*raio*.7*e,y=cy+Math.sin(o.a)*raio*.56*e,lw=.95*e*(peq?1.2:.9),lh=lw*.62,perto=Math.max(0,Math.min(1,1.8/dz));
+    const gr=g.createLinearGradient(x-lw/2,y-lh/2,x+lw/2,y+lh/2);gr.addColorStop(0,"rgba(16,40,58,.94)");gr.addColorStop(1,"rgba(8,19,29,.94)");
+    g.beginPath();g.roundRect?g.roundRect(x-lw/2,y-lh/2,lw,lh,Math.max(4,lw*.06)):g.rect(x-lw/2,y-lh/2,lw,lh);g.fillStyle=gr;g.fill();
+    g.strokeStyle=`rgba(${Math.round(96+(219-96)*perto)},${Math.round(196+(194-196)*perto)},${Math.round(204+(147-204)*perto)},${(.35+.5*perto).toFixed(3)})`;g.lineWidth=1;g.stroke();
+    const fs=Math.max(7,Math.min(26,lw*(peq?.09:.075)));
+    if(fs>=8){g.fillStyle="rgba(255,244,222,.95)";g.font=`400 ${fs}px Manrope,system-ui,sans-serif`;g.textAlign="left";g.textBaseline="top";
+      quebra(nomeDe(o.s),lw*.84).slice(0,3).forEach((l,n)=>g.fillText(l,x-lw*.42,y-lh*.32+n*fs*1.25));
+      g.fillStyle="rgba(244,205,128,.9)";g.font=`500 ${Math.max(7,fs*.58)}px Manrope,system-ui,sans-serif`;g.fillText(X("SKILL TESTADA · TOQUE PARA ABRIR","TESTED SKILL · TAP TO OPEN"),x-lw*.42,y+lh*.26);}
+    g.globalAlpha=1;
+    if(al>.5)VG.rects.push({x:x-lw/2,y:y-lh/2,w:lw,h:lh,s:o.s,dz});
+  }
+  for(const q of VG.rects){const visivel=q.x<w&&q.x+q.w>0&&q.y<h*.78&&q.y+q.h>h*.2;if(visivel&&(!agora||q.dz<agora.dz))agora={s:q.s,dz:q.dz};}   // "na frente" = o cartão mais perto que ainda está na tela
+  if(!est&&VG.lista.length)est=VG.lista[0].dv;
+  VG.agora=agora?agora.s:null;textosBase(est);
+}
+let ultEst=null,ultAgora=null;
+function textosBase(est){
+  if(est!==ultEst){ultEst=est;$("vg-est").textContent=est?X("Estação: ","Station: ")+nomeDiv(est):"";}
+  if(VG.agora!==ultAgora){ultAgora=VG.agora;const a=$("vg-agora");a.textContent="";if(VG.agora){a.append(mk("small",null,X("Na frente agora","Right ahead")),document.createTextNode(nomeDe(VG.agora)));}}
+  $("vg-abrir").hidden=!VG.agora;
+}
+function abrir(s){if(!s)return;const box=$("vg-cartao");box.textContent="";box.append(cartao(s,"skill"));const d=$("vg-dlg");if(!d.open)d.showModal();$("vg-fechar").focus();}
+function passo(agora){if(!VG.raf)return;const dt=VG.ult?Math.min(.05,(agora-VG.ult)/1000):0;VG.ult=agora;VG.t+=dt;VG.quadros++;
+  const y=scrollY;VG.velo=VG.velo*.9+Math.abs(y-VG.yAnt)*.1;VG.yAnt=y;desenhar();VG.raf=requestAnimationFrame(passo);}
+function decide(){const deve=VG.vis&&!VG.pausa&&!REDUZ&&!document.hidden&&VG.lista.length;
+  if(deve&&!VG.raf){VG.ult=0;VG.raf=requestAnimationFrame(passo);}else if(!deve&&VG.raf){cancelAnimationFrame(VG.raf);VG.raf=0;desenhar();}}
+function rotulos(){$("vg-abrir").textContent=X("Abrir esta skill","Open this skill");$("vg-pausa").textContent=VG.pausa?X("▶ Continuar","▶ Play"):X("❚❚ Pausar","❚❚ Pause");$("vg-pausa").setAttribute("aria-pressed",String(VG.pausa));$("vg-fechar").textContent=X("Fechar","Close");}
+window.vgPronto=()=>{if(!EXP.cat)return;if(!g){$("vg-lista").hidden=false;cv.hidden=true;}montarLista();chips();ultEst=ultAgora=undefined;medir();decide();};
+$("vg-abrir").onclick=()=>abrir(VG.agora);
+$("vg-pausa").onclick=()=>{VG.pausa=!VG.pausa;rotulos();decide();};
+$("vg-fechar").onclick=()=>$("vg-dlg").close();
+$("vg-dlg").addEventListener("click",e=>{if(e.target===$("vg-dlg"))$("vg-dlg").close();});
+let ini=null;
+cv.addEventListener("pointerdown",e=>{ini=[e.clientX,e.clientY];});
+cv.addEventListener("pointerup",e=>{if(!ini||Math.hypot(e.clientX-ini[0],e.clientY-ini[1])>10){ini=null;return;}ini=null;
+  const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const alvo=VG.rects.filter(q=>x>=q.x&&x<=q.x+q.w&&y>=q.y&&y<=q.y+q.h).sort((a,b)=>a.dz-b.dz)[0];if(alvo)abrir(alvo.s);});
+addEventListener("scroll",()=>{if(!VG.raf&&VG.vis)requestAnimationFrame(desenhar);},{passive:true});
+document.addEventListener("visibilitychange",decide);
+naTela(palco,v=>{VG.vis=v;decide();});
+naTela(trilho,v=>{if(v)EXP.cat?vgPronto():carregarCat();},"800px");
+if(g)new ResizeObserver(medir).observe(palco);else{$("vg-pausa").hidden=true;}
+aoIdioma.push(()=>{rotulos();if(EXP.cat){chips();montarLista();ultEst=ultAgora=undefined;desenhar();}});
+rotulos();
+window.__viagem=VG;
+})();
+</script>
 <!--ALQUIMISTA--><script>
 /* O Alquimista trabalhando: janela interativa. Dados de exemplo reais do registro de testes (testes-nivel2.jsonl).
    Auto-contida. Uso: window.abrirAlquimistaVivo(). Idioma: document.documentElement.lang. */
@@ -1903,7 +2052,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-214839";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-231218";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
