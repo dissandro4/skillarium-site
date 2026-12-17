@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-231218">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-231218">
-<link rel="manifest" href="manifest.webmanifest?v=20261217-231218">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-232729">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-232729">
+<link rel="manifest" href="manifest.webmanifest?v=20261217-232729">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1022,8 +1022,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261217-231218"></script>
-<script src="site2-dados.js?v=20261217-231218"></script>
+<script src="novidades-dados.js?v=20261217-232729"></script>
+<script src="site2-dados.js?v=20261217-232729"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1157,7 +1157,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-231218"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-232729"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -2052,7 +2052,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-231218";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-232729";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
@@ -2170,7 +2170,7 @@ const FAQ_PUBLICO=[{"cat": ["Começando", "Getting started"], "publicar": true, 
     const a = document.createElement('a'); a.href = 'suporte.html'; a.className = 'pergunte-sup'; a.textContent = tx('sup'); r.append(a);
   }
   q.addEventListener('input', () => { clearTimeout(q._t); q._t = setTimeout(show, 180); });
-  ['btn-pt', 'btn-en'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => setTimeout(show, 0)); });
+  aoIdioma.push(show);
 })();
 
 // Balão de atendimento do site. Com window.SKILLARIUM_CHAT_URL, conversa com o servidor (FAQ + IA); sem ela, responde sozinho no navegador
@@ -2210,7 +2210,7 @@ const FAQ_PUBLICO=[{"cat": ["Começando", "Getting started"], "publicar": true, 
   function abrir(v) { box.hidden = !v; btn.hidden = v; if (v) { textos(); if (!msgs.childElementCount) { fala('bot', T().ola); sugestoes(T().chips); } inp.focus(); } else btn.focus(); }
   btn.onclick = () => abrir(true); fx.onclick = () => abrir(false); box.addEventListener('keydown', (e) => { if (e.key === 'Escape') abrir(false); });
   form.onsubmit = (e) => { e.preventDefault(); enviar(inp.value); };
-  ['btn-pt', 'btn-en'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => setTimeout(textos, 0)); }); textos();
+  aoIdioma.push(textos); textos();
 })();
 
 // Contador real de vagas de fundador. Só aparece quando o servidor está no ar (window.SKILLARIUM_FUNDADORES_URL); sem isso, não mostra nada
@@ -2223,7 +2223,7 @@ const FAQ_PUBLICO=[{"cat": ["Começando", "Getting started"], "publicar": true, 
     el.hidden = false; el.textContent = n > 0 ? (L === 'en' ? `Founder spots left: ${n} of ${t}. Founders get lifetime updates.` : `Vagas de fundador: ${n} de ${t}. Fundadores têm atualizações vitalícias.`)
                                              : (L === 'en' ? 'Founder spots are closed. Thank you to everyone who believed early.' : 'As vagas de fundador se encerraram. Obrigado a quem acreditou no início.'); };
   fetch(url, { cache: 'no-store' }).then((r) => r.json()).then((d) => { dados = d; pinta(); }).catch(() => {});
-  ['btn-pt', 'btn-en'].forEach((id) => { const b = document.getElementById(id); b && b.addEventListener('click', () => setTimeout(pinta, 0)); });
+  aoIdioma.push(pinta);
 })();
 
 // Atualização automática do site (para quem guardou o ícone na tela do celular). Compara a versão desta página com a versão publicada

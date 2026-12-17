@@ -1,14 +1,14 @@
 {
- "aprovadas": 1019,
+ "aprovadas": 1020,
  "meta": 1300,
- "faltam": 281,
+ "faltam": 280,
  "porSemana": 40,
  "atualizado": "2026-12-17",
  "porCategoria": {
   "finance": 117,
   "automation": 106,
   "commerce": 313,
-  "design": 118,
+  "design": 119,
   "audit": 1,
   "architecture": 2,
   "curation": 68,
