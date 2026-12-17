@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261216-213406">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261216-213406">
-<link rel="manifest" href="manifest.webmanifest?v=20261216-213406">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-214839">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-214839">
+<link rel="manifest" href="manifest.webmanifest?v=20261217-214839">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -967,8 +967,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261216-213406"></script>
-<script src="site2-dados.js?v=20261216-213406"></script>
+<script src="novidades-dados.js?v=20261217-214839"></script>
+<script src="site2-dados.js?v=20261217-214839"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -979,6 +979,13 @@ const X=(pt,en)=>EN()?en:pt;
 const fmt=n=>Number(n).toLocaleString(EN()?"en-GB":"pt-BR");
 const dataBR=d=>d?d.split("-").reverse().join("/"):"";
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+// 17/dez/2026 (dono: "não quero que isso ocorra"): pedaços de demonstração com marcação fixa entram por aqui, nunca por innerHTML.
+// A marcação é lida num documento à parte (que não roda nada) e só passam as peças e atributos de desenho e texto da lista.
+const FX_T=/^(div|span|strong|b|em|i|p|h2|h3|h4|h5|h6|small|br|label|button|ul|ol|li|code|pre|kbd|svg|g|path|circle|line|text|tspan|rect|ellipse|polyline|polygon)$/,FX_A=/^(class|id|role|aria-[a-z]+|type|tabindex|viewbox|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|d|cx|cy|r|rx|ry|x|y|x1|y1|x2|y2|width|height|text-anchor|transform|points|opacity|style)$/;
+function marcacaoFixa(h){const d=new DOMParser().parseFromString("<body>"+h+"</body>","text/html"),f=document.createDocumentFragment();
+  for(const n of [...d.body.querySelectorAll("*")]){if(!FX_T.test(n.localName)){console.error("marcacaoFixa: peça recusada "+n.localName);n.replaceWith(...n.childNodes);continue;}
+    for(const at of [...n.attributes]){const k=at.name.toLowerCase();if(!FX_A.test(k)||(k==="type"&&at.value!=="button")||/javascript:|url\s*\(|expression\s*\(/i.test(at.value)){console.error("marcacaoFixa: atributo recusado "+k);n.removeAttribute(at.name);}}}
+  f.append(...[...d.body.childNodes].map(x=>document.importNode(x,true)));return f;}
 const aoIdioma=[];
 function naTela(el,cb,margem){if(!el)return;const io=new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{rootMargin:margem||"0px"});io.observe(el);}
 function contar(el,alvo,ms){if(REDUZ||!ms){el.textContent=fmt(alvo);return;}const t0=performance.now();(function q(t){const k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);el.textContent=fmt(Math.round(alvo*e));if(k<1)requestAnimationFrame(q);})(t0);}
@@ -1095,7 +1102,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261216-213406"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-214839"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1121,8 +1128,8 @@ const vit={i:0,token:0,pausa:false,visivel:false};const espV=relogio(vit);
 function abasV(){const a=$("abas");a.textContent="";V.forEach((s,k)=>{const t=VT[s.id];if(!t)return;const b=mk("button","pilula",X(t.aba[0],t.aba[1]));b.type="button";b.setAttribute("role","tab");b.setAttribute("aria-pressed",String(k===vit.i));b.setAttribute("aria-selected",String(k===vit.i));b.append(mk("i","prog"));b.onclick=()=>{vit.i=k;iniciarV();};a.append(b);});}
 const CENAS={
   "ds-polimento-de-interface":async(p,s,e)=>{
-    const c=mk("div","cmp");c.innerHTML=`<div class="lado antes lg-a"><span class="rotulo">${X("Antes","Before")}</span><h5>Bem-vindo!!</h5><p>${X("Entre na sua conta","Sign in to your account")}</p><div class="campo">${X("e-mail","email")}</div><div class="campo">${X("senha","password")}</div><span class="b">${X("Entrar","Sign in")}</span><span class="b">Google</span><span class="b">${X("Criar conta","Create account")}</span></div>
-      <div class="lado depois lg-d"><span class="rotulo">${X("Depois","After")}</span><h5>${X("Bem-vindo de volta","Welcome back")}</h5><p>${X("Entre para ver seus pedidos.","Sign in to see your orders.")}</p><label>E-mail</label><div class="campo">voce@email.com</div><label>${X("Senha","Password")}</label><div class="campo">••••••••</div><span class="b1">${X("Entrar","Sign in")}</span><span class="b2">${X("Continuar com Google","Continue with Google")}</span><div class="lk">${X("Criar conta","Create account")}</div></div><div class="alca"></div>`;
+    const c=mk("div","cmp");c.replaceChildren(marcacaoFixa(`<div class="lado antes lg-a"><span class="rotulo">${X("Antes","Before")}</span><h5>Bem-vindo!!</h5><p>${X("Entre na sua conta","Sign in to your account")}</p><div class="campo">${X("e-mail","email")}</div><div class="campo">${X("senha","password")}</div><span class="b">${X("Entrar","Sign in")}</span><span class="b">Google</span><span class="b">${X("Criar conta","Create account")}</span></div>
+      <div class="lado depois lg-d"><span class="rotulo">${X("Depois","After")}</span><h5>${X("Bem-vindo de volta","Welcome back")}</h5><p>${X("Entre para ver seus pedidos.","Sign in to see your orders.")}</p><label>E-mail</label><div class="campo">voce@email.com</div><label>${X("Senha","Password")}</label><div class="campo">••••••••</div><span class="b1">${X("Entrar","Sign in")}</span><span class="b2">${X("Continuar com Google","Continue with Google")}</span><div class="lk">${X("Criar conta","Create account")}</div></div><div class="alca"></div>`));
     c.setAttribute("role","img");c.setAttribute("aria-label",X("Tela de login antes e depois. Arraste para comparar.","Login screen before and after. Drag to compare."));
     p.append(c,mk("span","muted",X("Arraste para comparar","Drag to compare")));
     const set=v=>c.style.setProperty("--corte",v+"%");let mexeu=false;
@@ -1139,14 +1146,14 @@ const CENAS={
       // zona segura: 6% das laterais e 7% de cima/baixo (Stories: 14% em cima e embaixo, onde ficam os botões do aplicativo)
       const sy=n==="stories"?Math.round(h*.14):Math.round(h*.07), sx=Math.round(w*.06);
       a.style.setProperty("--sx",sx+"px");a.style.setProperty("--sy",sy+"px");a.style.setProperty("--zx",(sx+6)+"px");a.style.setProperty("--zy",(sy+5)+"px");a.style.setProperty("--ft",ft+"px");
-      a.innerHTML=`<span class="seg"></span>${n!=="site"?cao:""}<em>${X("−15%","15% off")}</em><b>${X("Banho e tosa","Grooming")}</b><span>${X("até 30/11 · Agende pelo WhatsApp","until 30/11 · Book on WhatsApp")}</span>`;pc.append(a,mk("small",null,d));artes.append(pc);});
+      a.replaceChildren(marcacaoFixa(`<span class="seg"></span>${n!=="site"?cao:""}<em>${X("−15%","15% off")}</em><b>${X("Banho e tosa","Grooming")}</b><span>${X("até 30/11 · Agende pelo WhatsApp","until 30/11 · Book on WhatsApp")}</span>`));pc.append(a,mk("small",null,d));artes.append(pc);});
     p.append(dirs,artes,mk("span","muted",X("Linha tracejada: zona segura de cada tamanho","Dashed line: safe zone for each size")));
     const sp=[...dirs.children];if(REDUZ){sp[0].classList.add("on");artes.querySelectorAll(".arte").forEach(a=>a.classList.add("on"));return;}
     for(const x of sp){x.classList.add("on");await e(600);x.classList.remove("on");}sp[0].classList.add("on");await e(500);
     for(const a of artes.querySelectorAll(".arte")){a.classList.add("on");await e(420);}},
   "ds-criacao-de-conteudo":async(p,s,e)=>{
-    const f=mk("div","fones");f.innerHTML=`<div class="fone"><div class="top"><i></i>${X("oficina.do.bairro","neighbourhood.garage")}</div><div class="foto">${X("foto da equipe","team photo")}</div><div class="leg" id="ig"></div></div>
-      <div class="fone zap"><div class="top"><i></i>WhatsApp</div><div class="zap-msg" id="zp"></div></div>`;
+    const f=mk("div","fones");f.replaceChildren(marcacaoFixa(`<div class="fone"><div class="top"><i></i>${X("oficina.do.bairro","neighbourhood.garage")}</div><div class="foto">${X("foto da equipe","team photo")}</div><div class="leg" id="ig"></div></div>
+      <div class="fone zap"><div class="top"><i></i>WhatsApp</div><div class="zap-msg" id="zp"></div></div>`));
     p.append(f);
     await digitar($("ig"),X("Durante a semana não dá tempo de levar o carro? Agora abrimos aos sábados, das 8h às 14h. 🔧\n\nAgende pelo link da bio.","No time to bring the car in during the week? We now open on Saturdays, 8am to 2pm. 🔧\n\nBook via the link in bio."),e,22);
     await e(400);await digitar($("zp"),X("Novidade: sábado 8h–14h. Quer agendar? Responda com o melhor horário.","News: Saturday 8am–2pm. Want to book? Reply with the best time for you."),e,22);},
@@ -1162,15 +1169,15 @@ const CENAS={
     const pts=nums.map((v,i)=>[x(i),y(v)]),seg=(a,b)=>pts.slice(a,b+1).map((p,i)=>(i?"L":"M")+p[0]+" "+p[1]).join(" ");
     svg+=`<path id="gl1" d="${seg(0,2)}" fill="none" stroke="var(--off)" stroke-width="3" stroke-linecap="round"/><path id="gl2" d="${seg(2,5)}" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
     pts.forEach((p,i)=>svg+=`<g class="gp" style="opacity:0;transition:opacity .3s"><circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${i>=2?"var(--accent)":"var(--off)"}"/><text class="ponto-t" x="${p[0]}" y="${p[1]-12}" text-anchor="middle">${nums[i]}</text></g>`);
-    g.insertAdjacentHTML("beforeend",svg+"</svg>");g.append(mk("small",null,X("Fonte: sistema da loja, jan–jun/2026 · eixo começa no zero","Source: shop system, Jan–Jun 2026 · axis starts at zero")));p.append(g);
+    g.append(marcacaoFixa(svg+"</svg>"));g.append(mk("small",null,X("Fonte: sistema da loja, jan–jun/2026 · eixo começa no zero","Source: shop system, Jan–Jun 2026 · axis starts at zero")));p.append(g);
     const l1=g.querySelector("#gl1"),l2=g.querySelector("#gl2"),gp=[...g.querySelectorAll(".gp")];
     [l1,l2].forEach(l=>{const n=l.getTotalLength();l.style.strokeDasharray=n;l.style.strokeDashoffset=REDUZ?0:n;});
     if(REDUZ){gp.forEach(x=>x.style.opacity=1);return;}
     const desenha=async(l,ms)=>{const n=l.getTotalLength(),t0=performance.now();for(;;){const k=Math.min(1,(performance.now()-t0)/ms);l.style.strokeDashoffset=n*(1-k);if(k>=1)break;await e(16);}};
     gp[0].style.opacity=1;await desenha(l1,700);gp[1].style.opacity=gp[2].style.opacity=1;await desenha(l2,1100);gp.forEach(x=>x.style.opacity=1);},
   "ds-build-como-portao":async(p,s,e)=>{
-    const t=mk("div","term");t.innerHTML='<div class="t-top"><i></i><i></i><i></i></div>';p.append(t);
-    const L=async(h,ms)=>{const d=mk("div");d.innerHTML=h;t.append(d);await e(ms||500);};
+    const t=mk("div","term");t.replaceChildren(marcacaoFixa('<div class="t-top"><i></i><i></i><i></i></div>'));p.append(t);
+    const L=async(h,ms)=>{const d=mk("div");d.replaceChildren(marcacaoFixa(h));t.append(d);await e(ms||500);};
     await L(`<span class="m">${X("# antes da skill","# before the skill")}</span>`,300);
     await L('<span class="p">$</span> node build.js',600);
     await L(`<span class="a">${X("aviso: utils.js não encontrado","warning: utils.js not found")}</span>`,500);
@@ -1233,7 +1240,7 @@ function ferrOn(n){[...$("ferr").children].forEach(s=>s.classList.toggle("on",s.
 function ativa(c){document.querySelectorAll("#mcp .col").forEach(x=>x.classList.toggle("ativa",x.dataset.c===c));}
 function pedidosM(){const b=$("mcp-pedidos");b.textContent="";PEDIDOS().forEach((p,k)=>{const x=mk("button","pilula",p.nome);x.type="button";x.setAttribute("aria-pressed",String(k===mcp.i));x.onclick=()=>{mcp.i=k;iniciarM();};b.append(x);});
   const f=$("ferr");if(!f.children.length)FERR.forEach(n=>f.append(mk("span",null,n)));}
-function obraApp(){const a=mk("div","app");a.innerHTML=`<div class="ab">🔒 <span>${X("sem título","untitled")}</span></div><div class="corpo"><h6>Flor do Ipê</h6><div class="cards-a"><div>${X("Buquês","Bouquets")}</div><div>${X("Arranjos","Arrangements")}</div><div>${X("Plantas","Plants")}</div><div>${X("Entrega hoje","Same-day delivery")}</div></div><span class="botao">${X("Pedir agora","Order now")}</span><span class="selo-c">${X("contraste conferido ✓ · botões com nome ✓","contrast checked ✓ · labelled buttons ✓")}</span></div>`;return a;}
+function obraApp(){const a=mk("div","app");a.replaceChildren(marcacaoFixa(`<div class="ab">🔒 <span>${X("sem título","untitled")}</span></div><div class="corpo"><h6>Flor do Ipê</h6><div class="cards-a"><div>${X("Buquês","Bouquets")}</div><div>${X("Arranjos","Arrangements")}</div><div>${X("Plantas","Plants")}</div><div>${X("Entrega hoje","Same-day delivery")}</div></div><span class="botao">${X("Pedir agora","Order now")}</span><span class="selo-c">${X("contraste conferido ✓ · botões com nome ✓","contrast checked ✓ · labelled buttons ✓")}</span></div>`));return a;}
 async function rodarM(){
   const P=PEDIDOS()[mcp.i],e=espM;
   [...$("mcp-pedidos").children].forEach((b,k)=>b.setAttribute("aria-pressed",String(k===mcp.i)));
@@ -1241,7 +1248,7 @@ async function rodarM(){
   const pede=$("m-pede"),resp=$("m-resp"),log=$("m-log"),cands=$("m-cands"),ent=$("m-entrega"),obra=$("m-obra");
   pede.textContent="";resp.hidden=true;resp.textContent="";log.textContent="";cands.textContent="";ent.textContent="";obra.textContent="";ativa("");ferrOn("");
   const app=P.obra==="app"?obraApp():null;if(app)obra.append(app);else obra.append(mk("p","muted",X("A resposta aparece na conversa, já seguindo o passo a passo da skill.","The answer shows up in the chat, already following the skill's steps.")));
-  const linha=async(h)=>{const d=mk("div");d.innerHTML=h;log.append(d);while(log.children.length>7)log.firstChild.remove();await e(260);};
+  const linha=async(h)=>{const d=mk("div");d.replaceChildren(marcacaoFixa(h));log.append(d);while(log.children.length>7)log.firstChild.remove();await e(260);};
   try{
     ativa("ia");await digitar(pede,P.pede,e,24);await e(600);
     for(let k=0;k<P.etapas.length;k++){const x=P.etapas[k];
@@ -1309,12 +1316,12 @@ async function rodarQ(){
   const cols=IAS3.map(([id,nome,cor])=>{const s=ex.selo[id],passou=s&&(s.estado==="aprovado"||s.estado==="ressalva");
     const c=mk("div","q-ia");c.style.setProperty("--c",`var(${cor})`);const cab=mk("div","cab");cab.append(mk("b",null,nome),mk("i","lampada"));c.append(cab);
     if(passou&&R[id]){c.append(mk("div","resp"));const ul=mk("ul","crit");ex.criterios.forEach(t=>ul.append(mk("li",null,t)));c.append(ul,mk("span","data",""));}
-    else{const fl=mk("div","fila");fl.innerHTML='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>';fl.append(mk("span",null,X("Ainda não testado no "+nome+". Os testes nessa IA entram nas rodadas noturnas, poucos por noite.","Not tested on "+nome+" yet. Tests on this AI run in the nightly rounds, a few per night.")));c.append(fl);}
+    else{const fl=mk("div","fila");fl.replaceChildren(marcacaoFixa('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>'));fl.append(mk("span",null,X("Ainda não testado no "+nome+". Os testes nessa IA entram nas rodadas noturnas, poucos por noite.","Not tested on "+nome+" yet. Tests on this AI run in the nightly rounds, a few per night.")));c.append(fl);}
     box.append(c);return{c,id,s,passou};});
   try{
     await espQ(500);
     for(const k of cols){if(!k.passou||!R[k.id])continue;const r=k.c.querySelector(".resp"),txt=R[k.id];
-      if(REDUZ)r.innerHTML=txt;else{const pl=txt.split(/(\s+)/);let acc="";for(const w of pl){acc+=w;r.innerHTML=acc;if(w.trim())await espQ(28);}}
+      if(REDUZ)r.replaceChildren(marcacaoFixa(txt));else{const pl=txt.split(/(\s+)/);let acc="";for(const w of pl){acc+=w;r.replaceChildren(marcacaoFixa(acc));if(w.trim())await espQ(28);}}
       for(const li of k.c.querySelectorAll(".crit li")){await espQ(320);li.classList.add("ok");}
       k.c.querySelector(".data").textContent=X("Prova guardada · ","Proof kept · ")+dataBR(k.s.data);await espQ(250);k.c.classList.add("acesa");await espQ(500);}
     $("q-conc").textContent=(()=>{const k=cols.filter(x=>x.passou&&R[x.id]).length;return k>=3?X("As três acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","All three got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure."):X("As duas acertaram a conta. Cada uma supôs um salário diferente para o dono, e por isso o prompt pede o seu valor de verdade.","Both got the maths right. Each assumed a different owner's salary, which is why the prompt asks for your real figure.");})();
@@ -1369,7 +1376,7 @@ aoIdioma.push(()=>{suaIA();qz.token++;rodarQ();});
     {k:"mat",n:E.reprovadas,nome:X("Matusalém","Methuselah"),papel:X("guarda o que saiu","keeps what left"),num:X("reprovadas, guardadas com o motivo","rejected, kept with the reason"),
       p:X("O que não passou e o que se aposentou ficam guardados, com o motivo. Reprovar também é curadoria, e você pode ver.","What failed and what retired is kept, with the reason. Rejecting is curation too, and you can see it.")}];
   let L=[],i=0,tm=0,ver=false,fixo=false;
-  function montar(){box.textContent="";L=M().filter(m=>m.n);L.forEach((m,k)=>{const li=mk("li","membro");li.tabIndex=0;const ic=mk("span","ic");ic.innerHTML=`<svg viewBox="0 0 32 32">${IC[m.k]}</svg>`;
+  function montar(){box.textContent="";L=M().filter(m=>m.n);L.forEach((m,k)=>{const li=mk("li","membro");li.tabIndex=0;const ic=mk("span","ic");ic.replaceChildren(marcacaoFixa(`<svg viewBox="0 0 32 32">${IC[m.k]}</svg>`));
       const b=mk("b",null,m.nome);b.append(mk("small",null,m.papel));li.append(ic,b,mk("p",null,m.p));
       if(m.av){const bt=mk("button","av-btn",X("▶ Ver o Alquimista trabalhando","▶ Watch the Alchemist at work"));bt.type="button";bt.onclick=e=>{e.stopPropagation();window.abrirAlquimistaVivo&&window.abrirAlquimistaVivo();};li.append(bt,mk("span","bastidor",X("Isto é o bastidor da curadoria. O uso, dentro da sua IA, é o MCP mostrado acima.","This is curation behind the scenes. Using it inside your AI is the MCP shown above.")));}
       const sel=()=>{fixo=true;clearTimeout(tm);foco(k);};li.onclick=sel;li.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();sel();}};box.append(li);});foco(Math.min(i,L.length-1),false);}
@@ -1492,11 +1499,12 @@ function bcDesenhar(){const p=pf.p;if(!p)return;
     const f=mk("div","bc-funil");const caixa=(num,txt)=>{const d=mk("div");d.append(mk("b",null,fmt(num)),mk("span",null,txt));f.append(d);};
     caixa(GU.total||D.aprovadas||0,X("skills testadas no app","tested skills in the app"));
     caixa(p.n,X(`para ${p.pt}`,`for ${p.en}`));
-    if(t)caixa(n,X(`para “${t.pt}”`,`for “${t.en}”`));else caixa(lista.length,X("as mais ligadas, aqui","the closest, shown here"));
-    c.append(f,mk("p","sub",X(`As ${fmt(lista.length)} mais ligadas a isso:`,`The ${fmt(lista.length)} most related:`)));
+    if(t)caixa(n,X(`para “${t.pt}”`,`for “${t.en}”`));else if(lista.length<p.n)caixa(lista.length,X("as mais ligadas, aqui","the closest, shown here"));
+    const q=lista.length,tod=q===n;
+    c.append(f,mk("p","sub",q===1?X(tod?"A skill testada para isso:":"A mais ligada a isso:",tod?"The tested skill for this:":"The closest one:"):X(tod?`As ${fmt(q)} skills testadas para isso:`:`As ${fmt(q)} mais ligadas a isso:`,tod?`The ${fmt(q)} tested skills for this:`:`The ${fmt(q)} most related:`)));
     const ul=mk("ul","bc-skills");lista.forEach((i,k)=>{const s=bcSk(i),li=mk("li");li.style.animationDelay=(k*50)+"ms";li.append(mk("strong",null,EN()?s[1]:s[0]),mk("small",null,EN()?s[3]:s[2]));ul.append(li);});c.append(ul);
     if(p.t.length){const v=mk("button","bc-voltar",X("‹ Outra tarefa","‹ Another task"));v.type="button";v.onclick=()=>{bcParar();bcIrPara(2);};c.append(v);}}
-  $("bc-nota").textContent=pf.passo===3?X(`No app você vê as ${fmt(pf.t?pf.t.n:p.n)} e copia cada uma com um toque.`,`In the app you see all ${fmt(pf.t?pf.t.n:p.n)} and copy each with one tap.`):X(`${fmt(p.n)} skills testadas para ${p.pt}.`,`${fmt(p.n)} tested skills for ${p.en}.`);
+  $("bc-nota").textContent=pf.passo===3?((m)=>m===1?X("No app você abre esta skill e copia com um toque.","In the app you open this skill and copy it with one tap."):X("No app você vê todas as "+fmt(m)+" e copia cada uma com um toque.","In the app you see all "+fmt(m)+" and copy each with one tap."))(pf.t?pf.t.n:p.n):(p.n===1?X("1 skill testada para "+p.pt+".","1 tested skill for "+p.en+"."):X(fmt(p.n)+" skills testadas para "+p.pt+".",fmt(p.n)+" tested skills for "+p.en+"."));
   bcBotaoDemo();}
 // Demonstração: percorre profissões com tarefas (profissão → tarefa → skills) até a pessoa tocar. Parada quando o aparelho pede menos movimento.
 const bcDEMO=PROF.filter(p=>p.t.length).slice(0,6);let bcDemoK=0;
@@ -1819,14 +1827,14 @@ function montar(){
   if(dlg)return;
   const s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
   dlg=document.createElement("dialog");dlg.className="av";dlg.setAttribute("aria-labelledby","av-t");
-  dlg.innerHTML=`<div class="av-in"><div class="av-top"><div><h2 id="av-t"></h2><p class="av-sub"></p></div><button type="button" class="av-x" aria-label="">✕</button></div>
+  dlg.replaceChildren(marcacaoFixa(`<div class="av-in"><div class="av-top"><div><h2 id="av-t"></h2><p class="av-sub"></p></div><button type="button" class="av-x" aria-label="">✕</button></div>
   <div class="av-ex" role="group"><span class="av-exl"></span></div>
   <div class="av-passos" aria-hidden="true"></div>
   <div class="av-cena"><div class="av-pac" id="av-pac"></div>
    <div class="av-col" data-c="far"><b></b><div class="av-cards" data-r="cand"></div></div>
    <div class="av-col" data-c="alq"><b></b><div class="av-term" data-r="term"></div></div>
    <div class="av-col" data-c="ver"><b></b><div class="av-bolha" data-r="selo" hidden></div><div class="av-bolha ia" data-r="dest" hidden></div></div></div>
-  <div class="av-ctrl"><button type="button" data-a="pause" aria-pressed="false"></button><button type="button" data-a="passo"></button><button type="button" data-a="rep"></button><span class="av-leg" aria-live="polite" data-r="leg"></span></div></div>`;
+  <div class="av-ctrl"><button type="button" data-a="pause" aria-pressed="false"></button><button type="button" data-a="passo"></button><button type="button" data-a="rep"></button><span class="av-leg" aria-live="polite" data-r="leg"></span></div></div>`));
   document.body.appendChild(dlg);
   dlg.addEventListener("close",()=>{run++});
   dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
@@ -1863,15 +1871,15 @@ const sleep=async(ms,id)=>{const f=Date.now()+ms;while(Date.now()<f){if(id!==run
 async function gate(id){if(stepping&&paused){stepping=false;while(paused&&!stepping){if(id!==run)throw 0;await new Promise(r=>setTimeout(r,60))}}}
 async function digitar(el,txt,id,v){if(reduz()){el.textContent=txt;return}el.classList.add("av-cur");for(let i=1;i<=txt.length;i++){el.textContent=txt.slice(0,i);await sleep(v||28,id)}el.classList.remove("av-cur")}
 async function linha(term,html,id,rapido){const d=document.createElement("div");term.appendChild(d);const plain=html.replace(/<[^>]+>/g,"").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&amp;/g,"&");
-  if(reduz()||rapido){d.innerHTML=html;return}
-  d.classList.add("av-cur");for(let i=1;i<=plain.length;i+=2){d.textContent=plain.slice(0,i);await sleep(16,id)}d.classList.remove("av-cur");d.innerHTML=html}
+  if(reduz()||rapido){d.replaceChildren(marcacaoFixa(html));return}
+  d.classList.add("av-cur");for(let i=1;i<=plain.length;i+=2){d.textContent=plain.slice(0,i);await sleep(16,id)}d.classList.remove("av-cur");d.replaceChildren(marcacaoFixa(html))}
 async function comecar(){
   const id=++run,t=T[L()],e=EX[ex],l=L();paused=false;stepping=false;rotular();
   const cand=R("cand"),term=R("term"),selo=R("selo"),dest=R("dest");
-  cand.innerHTML="";term.innerHTML="";selo.hidden=true;dest.hidden=true;selo.textContent="";dest.textContent="";selo.className="av-bolha";pacOff();ativar("");marcar(-1);
+  cand.replaceChildren(marcacaoFixa(""));term.replaceChildren(marcacaoFixa(""));selo.hidden=true;dest.hidden=true;selo.textContent="";dest.textContent="";selo.className="av-bolha";pacOff();ativar("");marcar(-1);
   try{
     marcar(0);ativar("far");
-    const c=document.createElement("div");c.className="av-card";c.innerHTML=`<span>${esc(e.orig)}</span><small>${esc(e.lic)}</small>`;cand.appendChild(c);void c.offsetWidth;c.classList.add("on");
+    const c=document.createElement("div");c.className="av-card";c.replaceChildren(marcacaoFixa(`<span>${esc(e.orig)}</span><small>${esc(e.lic)}</small>`));cand.appendChild(c);void c.offsetWidth;c.classList.add("on");
     await sleep(900,id);pac("far","alq",1);await sleep(900,id);pacOff();await gate(id);
     marcar(1);ativar("alq");await linha(term,`<span class="p">▸</span> ${esc(t.le)}`,id);await sleep(500,id);
     await linha(term,`<span class="m">${esc(t.aut)}: ${esc(e.aut)} · ${esc(t.lic)}: ${esc(e.lic)}</span>`,id,true);await sleep(500,id);await gate(id);
@@ -1895,7 +1903,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261216-213406";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-214839";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
