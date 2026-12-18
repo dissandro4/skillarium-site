@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillarium · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261217-232729">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261217-232729">
-<link rel="manifest" href="manifest.webmanifest?v=20261217-232729">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261218-005305">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261218-005305">
+<link rel="manifest" href="manifest.webmanifest?v=20261218-005305">
 <meta name="apple-mobile-web-app-title" content="Skillarium">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -50,6 +50,12 @@ p{margin:0}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--accent)}
+.mcp-oque{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px;grid-template-columns:1fr;counter-reset:mo}
+@media(min-width:760px){.mcp-oque{grid-template-columns:repeat(3,1fr)}}
+.mcp-oque li{counter-increment:mo;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:6px;font-size:15px;line-height:1.5;color:var(--muted)}
+.mcp-oque b{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.mcp-oque b::before{content:counter(mo) " · "}
+.mcp-veja{margin-top:16px;color:var(--fg,inherit);font-size:15px}
 .lede{max-width:58ch;font-size:clamp(17px,1.6vw,19.5px);font-weight:300;color:var(--muted);text-wrap:pretty}
 .muted{color:var(--muted)}
 section{padding-block:clamp(80px,11vw,150px)}
@@ -179,7 +185,8 @@ section{padding-block:clamp(80px,11vw,150px)}
 .surge-i{opacity:0;transform:translateY(10px);transition:opacity .5s var(--sai),transform .5s var(--sai)}
 .surge-i.on{opacity:1;transform:none}
 /* a) tela de login: antes e depois, com régua de comparação */
-.cmp{position:relative;width:min(100%,360px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:pan-y;cursor:ew-resize}
+.cmp,.cmp *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cmp{position:relative;width:min(100%,360px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;border:1px solid var(--line);touch-action:pan-y;cursor:ew-resize}
 .cmp .lado{position:absolute;inset:0;padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
 .cmp .antes{background:#fff;color:#222}
 .cmp .depois{background:#fffdf8;color:#1f1b16;clip-path:inset(0 0 0 var(--corte,50%))}
@@ -461,7 +468,7 @@ section{padding-block:clamp(80px,11vw,150px)}
 /* ---------- 5d. o diferencial: curadoria em camadas, a equipe e os 4 pilares (04/dez) ---------- */
 .camadas{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(18px,4vw,56px);align-items:center;margin:clamp(10px,2vw,20px) 0 clamp(40px,6vw,70px)}
 @media (max-width:900px){.camadas{grid-template-columns:1fr}}
-.cam-num{font:400 clamp(64px,10vw,120px)/.95 var(--display);color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cam-num{font:400 clamp(44px,12vw,120px)/.95 var(--display);max-width:100%;overflow-wrap:anywhere;color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 .cam-rot{font-size:clamp(16px,1.6vw,19px);color:var(--fg);margin-top:10px;min-height:2.8em;max-width:34ch}
 .cam-quem{font:600 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
 .equipe{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -656,7 +663,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <nav class="nav" aria-label="Seções / Sections">
     <a href="#nebulosa" data-pt="Nebulosa" data-en="Nebula">Nebulosa</a>
     <a href="#faz" data-pt="O que faz" data-en="What it does">O que faz</a>
-    <a href="#conectar" class="mcp" data-pt="Ligar a sua IA" data-en="Connect your AI">Ligar a sua IA</a>
+    <a href="#ia" class="mcp" data-pt="MCP · Ligar a sua IA" data-en="MCP · Connect your AI">MCP · Ligar a sua IA</a>
     <a href="#confiar" data-pt="Curadoria" data-en="Curation">Curadoria</a>
     <a href="#profissao" data-pt="Sua profissão" data-en="Your profession">Sua profissão</a>
     <a href="#preco" data-pt="Preço" data-en="Price">Preço</a>
@@ -764,9 +771,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
 <!-- 4. Dentro da sua IA: Servidor MCP -->
 <section id="ia"><div class="wrap">
   <div class="head surge">
-    <div class="eyebrow" data-pt="Dentro da sua IA" data-en="Inside your AI">Dentro da sua IA</div>
+    <div class="eyebrow" data-pt="MCP · o Skillarium dentro da sua IA" data-en="MCP · Skillarium inside your AI">MCP · o Skillarium dentro da sua IA</div>
     <h2 data-pt="Você pede o trabalho. A sua IA escolhe a skill sozinha." data-en="You ask for the work. Your AI picks the skill on its own.">Você pede o trabalho. A sua IA escolhe a skill sozinha.</h2>
     <p class="lede" data-pt="É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou." data-en="It's like putting a recipe book next to your AI: at each step of your project it searches the tested skills, applies the right one and tells you which it used.">É como pôr um livro de receitas ao lado da sua IA: a cada etapa do seu projeto, ela procura entre as skills testadas, aplica a certa e diz qual usou.</p>
+    <ol class="mcp-oque">
+      <li><b data-pt="O que é" data-en="What it is">O que é</b><span data-pt="MCP (Model Context Protocol) é a tomada padrão que liga programas à sua IA. O Skillarium tem a dele." data-en="MCP (Model Context Protocol) is the standard plug that connects programs to your AI. Skillarium has its own.">MCP (Model Context Protocol) é a tomada padrão que liga programas à sua IA. O Skillarium tem a dele.</span></li>
+      <li><b data-pt="Como liga" data-en="How it connects">Como liga</b><span data-pt="Uma vez só: com um clique no programa do Skillarium (Claude Code, Codex e outros) ou colando o endereço do Skillarium na sua IA (Claude, ChatGPT Plus, Mistral). Os passos de cada uma estão logo abaixo." data-en="Just once: one click in the Skillarium program (Claude Code, Codex and others) or by pasting the Skillarium address into your AI (Claude, ChatGPT Plus, Mistral). Each one's steps are right below.">Uma vez só: com um clique no programa do Skillarium (Claude Code, Codex e outros) ou colando o endereço do Skillarium na sua IA (Claude, ChatGPT Plus, Mistral). Os passos de cada uma estão logo abaixo.</span></li>
+      <li><b data-pt="O que faz" data-en="What it does">O que faz</b><span data-pt="Depois, você só pede o trabalho. A IA procura a skill testada certa, segue o passo a passo dela e diz qual usou. Sem copiar e colar." data-en="Then you just ask for the work. Your AI finds the right tested skill, follows its steps and tells you which one it used. No copy and paste.">Depois, você só pede o trabalho. A IA procura a skill testada certa, segue o passo a passo dela e diz qual usou. Sem copiar e colar.</span></li>
+    </ol>
+    <p class="mcp-veja" data-pt="Veja abaixo, ao vivo, a sua IA usando o Skillarium pelo MCP: escolha um pedido." data-en="Watch below, live, your AI using Skillarium through MCP: pick a request.">Veja abaixo, ao vivo, a sua IA usando o Skillarium pelo MCP: escolha um pedido.</p>
   </div>
   <div class="mcp surge" id="mcp">
     <div class="mcp-pedidos" id="mcp-pedidos" role="group" aria-label="Pedidos / Requests"></div>
@@ -1022,8 +1035,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261217-232729"></script>
-<script src="site2-dados.js?v=20261217-232729"></script>
+<script src="novidades-dados.js?v=20261218-005305"></script>
+<script src="site2-dados.js?v=20261218-005305"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1036,7 +1049,7 @@ const dataBR=d=>d?d.split("-").reverse().join("/"):"";
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 // 17/dez/2026 (dono: "não quero que isso ocorra"): pedaços de demonstração com marcação fixa entram por aqui, nunca por innerHTML.
 // A marcação é lida num documento à parte (que não roda nada) e só passam as peças e atributos de desenho e texto da lista.
-const FX_T=/^(div|span|strong|b|em|i|p|h2|h3|h4|h5|h6|small|br|label|button|ul|ol|li|code|pre|kbd|svg|g|path|circle|line|text|tspan|rect|ellipse|polyline|polygon)$/,FX_A=/^(class|id|role|aria-[a-z]+|type|tabindex|viewbox|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|d|cx|cy|r|rx|ry|x|y|x1|y1|x2|y2|width|height|text-anchor|transform|points|opacity|style)$/;
+const FX_T=/^(div|span|strong|b|em|i|p|h2|h3|h4|h5|h6|small|br|label|button|ul|ol|li|code|pre|kbd|svg|g|path|circle|line|text|tspan|rect|ellipse|polyline|polygon)$/,FX_A=/^(class|id|role|aria-[a-z]+|data-[a-z0-9-]+|hidden|type|tabindex|viewbox|fill|stroke|stroke-width|stroke-linecap|stroke-linejoin|stroke-dasharray|d|cx|cy|r|rx|ry|x|y|x1|y1|x2|y2|width|height|text-anchor|transform|points|opacity|style)$/;
 function marcacaoFixa(h){const d=new DOMParser().parseFromString("<body>"+h+"</body>","text/html"),f=document.createDocumentFragment();
   for(const n of [...d.body.querySelectorAll("*")]){if(!FX_T.test(n.localName)){console.error("marcacaoFixa: peça recusada "+n.localName);n.replaceWith(...n.childNodes);continue;}
     for(const at of [...n.attributes]){const k=at.name.toLowerCase();if(!FX_A.test(k)||(k==="type"&&at.value!=="button")||/javascript:|url\s*\(|expression\s*\(/i.test(at.value)){console.error("marcacaoFixa: atributo recusado "+k);n.removeAttribute(at.name);}}}
@@ -1157,7 +1170,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261217-232729"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261218-005305"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1189,7 +1202,7 @@ const CENAS={
     p.append(c,mk("span","muted",X("Arraste para comparar","Drag to compare")));
     const set=v=>c.style.setProperty("--corte",v+"%");let mexeu=false;
     const mover=ev=>{const r=c.getBoundingClientRect();set(Math.max(0,Math.min(100,(ev.clientX-r.left)/r.width*100)));};
-    c.addEventListener("pointerdown",ev=>{mexeu=true;vit.pausa=true;rotPausa($("v-pausa"),vit);try{c.setPointerCapture(ev.pointerId)}catch(_){}mover(ev);});c.addEventListener("pointermove",ev=>{if(ev.buttons)mover(ev);});
+    c.addEventListener("pointerdown",ev=>{ev.preventDefault();const sl=getSelection&&getSelection();if(sl)sl.removeAllRanges();mexeu=true;vit.pausa=true;rotPausa($("v-pausa"),vit);try{c.setPointerCapture(ev.pointerId)}catch(_){}mover(ev);});c.addEventListener("pointermove",ev=>{if(ev.buttons)mover(ev);});
     if(REDUZ){set(50);return;}
     set(100);await e(900);for(let v=100;v>=0&&!mexeu;v-=2){set(v);await e(16);}await e(1200);for(let v=0;v<=50&&!mexeu;v+=2){set(v);await e(16);}},
   "ds-banner-para-redes-e-site":async(p,s,e)=>{
@@ -2052,7 +2065,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261217-232729";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261218-005305";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillarium — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
