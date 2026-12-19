@@ -1,8 +1,8 @@
 <!doctype html><html lang="pt-BR"><head><meta http-equiv="Cache-Control" content="no-cache, must-revalidate"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Skillastrum · Curadoria de skills de IA testadas</title>
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261219-015539">
-<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261219-015539">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-015539">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=20261219-021132">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png?v=20261219-021132">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-021132">
 <meta name="apple-mobile-web-app-title" content="Skillastrum">
 <meta name="theme-color" content="#08131d"><script>try{document.documentElement.dataset.theme=sessionStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1040,8 +1040,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center}
   <span data-pt="O app não coleta dados." data-en="The app collects no data.">O app não coleta dados.</span>
 </div></footer>
 
-<script src="novidades-dados.js?v=20261219-015539"></script>
-<script src="site2-dados.js?v=20261219-015539"></script>
+<script src="novidades-dados.js?v=20261219-021132"></script>
+<script src="site2-dados.js?v=20261219-021132"></script>
 <script>
 const $=id=>document.getElementById(id);
 let lang="pt";
@@ -1113,8 +1113,8 @@ function cartao(it,tipo){const c=mk("article","exp-card prim");const tag=mk("div
   if(tipo==="prompt"){t.append(mk("span",null,X("Provado nas IAs (cada luz tem a resposta guardada como prova):","Proven in these AIs (each light has the answer saved as proof):")),luzesEl(it.luzes||{}));}
   else if(it.d){const s=mk("span");s.append(mk("b",null,X("Passou no teste","Passed the test")),document.createTextNode(" "+X("em ","on ")+dataExp(it.d)+". "+X("O que conferimos:","What we checked:")));t.append(s);}
   else t.append(mk("span",null,X("Passou no nosso teste e está no app.","Passed our test and is in the app.")));
-  if(tipo!=="prompt"&&it.k&&it.k.length){const ul=mk("ul");it.k.forEach(k=>ul.append(mk("li",null,k)));t.append(ul);}
-  else if(tipo==="prompt"&&it.k&&it.k.length){const ul=mk("ul");it.k.forEach(k=>ul.append(mk("li",null,k)));t.append(ul);}
+  if(tipo!=="prompt"&&!EN()&&it.k&&it.k.length){const ul=mk("ul");it.k.forEach(k=>ul.append(mk("li",null,k)));t.append(ul);}
+  else if(tipo==="prompt"&&!EN()&&it.k&&it.k.length){const ul=mk("ul");it.k.forEach(k=>ul.append(mk("li",null,k)));t.append(ul);}
   c.append(t);
   const ac=mk("div","exp-acoes"),ver=mk("button","btn primary",X("Ver o começo","See how it starts")),cp=mk("button","btn",X("Copiar o começo","Copy the beginning"));ver.type=cp.type="button";
   const pre=mk("pre","exp-comeco",inicioDe(it)),nota=mk("small",null,X("É só o começo. A skill inteira, com o passo a passo, está no app.","This is just the beginning. The full skill, step by step, is in the app."));pre.hidden=nota.hidden=true;
@@ -1175,7 +1175,7 @@ $("exp-pausa").onclick=()=>{if(demo.on&&!demo.pausa){demo.pausa=true;demo.tok++;
 naTela($("exp-q"),v=>{demo.ver=v;if(v&&demo.on&&!demo.pausa&&demo.i<0)proxDemo();},"-15% 0px");
 $("exp-q").addEventListener("focus",()=>{if(demo.on&&!demo.pausa){pararDemo();$("exp-q").select();}});
 // O catálogo (~600 KB) só carrega quando a seção chega perto da tela ou quando a pessoa começa a digitar.
-function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261219-015539"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
+function carregarCat(){if(EXP.pedido)return;EXP.pedido=true;const sc=mk("script");sc.src="site2-catalogo.js?v=20261219-021132"+(window.SKILLARIUM_VERSAO&&window.SKILLARIUM_VERSAO!=="site2-previa"?"?v="+window.SKILLARIUM_VERSAO:"");sc.onload=()=>{EXP.cat=window.SKILLARIUM_CATALOGO||null;mostrarExp();rondaQ();mostrarNeb();ctlNeb();if(window.vgPronto)vgPronto();};document.body.append(sc);}
 naTela($("problema"),v=>{if(v)carregarCat();},"600px");$("exp-q").addEventListener("focus",carregarCat);
 aoIdioma.push(()=>{sugExp();textosDemo();mostrarExp();});
 // Atalho do topo: "Programação" abre a busca já no modo programadores.
@@ -1274,7 +1274,7 @@ async function rodarV(){
   [...$("abas").children].forEach((b,k)=>{b.setAttribute("aria-pressed",String(k===vit.i));b.setAttribute("aria-selected",String(k===vit.i));const pr=b.querySelector(".prog");pr.style.transition="none";pr.style.transform="scaleX(0)";});
   $("v-quem").textContent=X(t.quem[0],t.quem[1]);$("v-pede").textContent=X(t.pede[0],t.pede[1]);
   $("v-skill").textContent="Skill: "+(EN()?s.nomeEn:s.nome);$("v-data").textContent=X("testada em ","tested on ")+dataBR(s.testada);
-  const cr=$("v-crit");cr.textContent="";s.criterios.forEach(c=>cr.append(mk("li",null,c)));
+  const cr=$("v-crit");cr.textContent="";(EN()?s.criteriosEn:s.criterios).forEach(c=>cr.append(mk("li",null,c)));
   const p=$("palco");p.textContent="";const cena=mk("div","cena");p.append(cena);
   const pr=$("abas").children[vit.i]&&$("abas").children[vit.i].querySelector(".prog");
   try{
@@ -1362,10 +1362,10 @@ async function rodarB(){
   const F=filaBancada(),est=$("esteira");if(!F.length)return;const it=F[banc.i%F.length];
   est.querySelectorAll(".ficha").forEach(f=>f.remove());const f=mk("div","ficha");f.dataset.on="0";est.append(f);
   try{
-    if(it.tipo==="ap"){const s=it.s;f.append(mk("span","id",s.id),mk("h4",null,EN()?s.nomeEn:s.nome),mk("span","muted",X("Tarefa: ","Task: ")+s.tarefa));
-      const ul=mk("ul","crit");s.criterios.forEach(c=>ul.append(mk("li",null,c)));f.append(ul);const ca=mk("span","carimbo sim",X("Aprovada · ","Approved · ")+dataBR(s.testada));f.append(ca);
+    if(it.tipo==="ap"){const s=it.s;f.append(mk("span","id",s.id),mk("h4",null,EN()?s.nomeEn:s.nome),mk("span","muted",X("Tarefa: ","Task: ")+(EN()?s.tarefaEn:s.tarefa)));
+      const ul=mk("ul","crit");(EN()?s.criteriosEn:s.criterios).forEach(c=>ul.append(mk("li",null,c)));f.append(ul);const ca=mk("span","carimbo sim",X("Aprovada · ","Approved · ")+dataBR(s.testada));f.append(ca);
       f.getBoundingClientRect();f.dataset.on="1";await espB(900);for(const li of ul.children){li.classList.add("ok");await espB(450);}await espB(300);ca.classList.add("on");}
-    else{const r=it.r;f.append(mk("span","id",r.id),mk("h4",null,X("Skill de fora, candidata","Outside skill, candidate")));const m=mk("p","motivo",X("Motivo: ","Reason: ")+r.motivo);m.style.opacity=REDUZ?1:0;f.append(m);
+    else{const r=it.r;f.append(mk("span","id",r.id),mk("h4",null,X("Skill de fora, candidata","Outside skill, candidate")));const m=mk("p","motivo",X("Motivo: ","Reason: ")+(EN()?r.motivoEn:r.motivo));m.style.opacity=REDUZ?1:0;f.append(m);
       const ca=mk("span","carimbo nao",X("Fora · ","Out · ")+dataBR(r.data));f.append(ca);f.getBoundingClientRect();f.dataset.on="1";await espB(1100);m.style.transition="opacity .4s";m.style.opacity=1;await espB(700);ca.classList.add("on");}
     if(REDUZ)return;await espB(3200);banc.i++;rodarB();
   }catch(x){}
@@ -1384,11 +1384,11 @@ const qz={token:0,pausa:false,visivel:false,rodou:false};const espQ=relogio(qz);
 const IAS3=[["claude","Claude","--claude"],["chatgpt","ChatGPT","--gpt"],["gemini","Gemini","--gem"]];
 async function rodarQ(){
   if(!Q){$("quasar").hidden=true;return;}const ex=Q.exemplo,R=RESP();
-  $("q-nome").textContent=EN()?ex.nomeEn:ex.nome;$("q-caso").textContent=X("O caso: ","The case: ")+ex.tarefa;$("q-conc").textContent="";
+  $("q-nome").textContent=EN()?ex.nomeEn:ex.nome;$("q-caso").textContent=X("O caso: ","The case: ")+(EN()?ex.tarefaEn:ex.tarefa);$("q-conc").textContent="";
   const box=$("q-ias");box.textContent="";
   const cols=IAS3.map(([id,nome,cor])=>{const s=ex.selo[id],passou=s&&(s.estado==="aprovado"||s.estado==="ressalva");
     const c=mk("div","q-ia");c.style.setProperty("--c",`var(${cor})`);const cab=mk("div","cab");cab.append(mk("b",null,nome),mk("i","lampada"));c.append(cab);
-    if(passou&&R[id]){c.append(mk("div","resp"));const ul=mk("ul","crit");ex.criterios.forEach(t=>ul.append(mk("li",null,t)));c.append(ul,mk("span","data",""));}
+    if(passou&&R[id]){c.append(mk("div","resp"));const ul=mk("ul","crit");(EN()?ex.criteriosEn:ex.criterios).forEach(t=>ul.append(mk("li",null,t)));c.append(ul,mk("span","data",""));}
     else{const fl=mk("div","fila");fl.replaceChildren(marcacaoFixa('<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M20 11v9l6 4"/></svg>'));fl.append(mk("span",null,X("Ainda não testado no "+nome+". Os testes nessa IA entram nas rodadas noturnas, poucos por noite.","Not tested on "+nome+" yet. Tests on this AI run in the nightly rounds, a few per night.")));c.append(fl);}
     box.append(c);return{c,id,s,passou};});
   try{
@@ -2070,7 +2070,7 @@ window.abrirAlquimistaVivo=function(){montar();paused=false;stepping=false;if(!d
 })();
 
 </script><!--/ALQUIMISTA-->
-<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261219-015539";</script><!--/VERSAO-->
+<!--VERSAO--><script>window.SKILLARIUM_VERSAO="20261219-021132";</script><!--/VERSAO-->
 <!--FAQ-DADOS-->
 <script>
 // Skillastrum — cérebro de respostas (11/nov/2026). Acha, no FAQ, a melhor resposta para uma pergunta escrita do jeito da pessoa,
